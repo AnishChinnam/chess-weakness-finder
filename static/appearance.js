@@ -1,6 +1,6 @@
 export const BOARD_THEMES={green:{name:'Club green',light:'#eeeed2',dark:'#769656'},walnut:{name:'Walnut',light:'#f0d9b5',dark:'#b58863'},ocean:{name:'Ocean',light:'#deeaf2',dark:'#6592ad'},slate:{name:'Slate',light:'#d9dde2',dark:'#6c7684'},lavender:{name:'Lavender',light:'#ede3f4',dark:'#9873ac'},tournament:{name:'Tournament',light:'#ffffff',dark:'#46796a'}};
 export const LABELS={Brilliant:{symbol:'!!',color:'#26c2ca'},Great:{symbol:'!',color:'#6aa9ef'},Best:{symbol:'★',color:'#89b64b'},Excellent:{symbol:'✓',color:'#a5bf77'},Good:{symbol:'·',color:'#9cafa0'},Inaccuracy:{symbol:'?!',color:'#e5b545'},Mistake:{symbol:'?',color:'#e58c39'},Blunder:{symbol:'??',color:'#d75a56'}};
-export const DEFAULT_APPEARANCE={board:'green',pieces:'classic',surface:'charcoal',coordinates:true,badges:true,arrows:true,highlights:true};
+export const DEFAULT_APPEARANCE={board:'ocean',pieces:'classic',surface:'light',coordinates:true,badges:true,arrows:true,highlights:true};
 export function normalizeAppearance(value={}){
   const result={...DEFAULT_APPEARANCE};
   if(BOARD_THEMES[value.board])result.board=value.board;
@@ -29,7 +29,7 @@ export function reviewBoard(fen,{appearance=DEFAULT_APPEARANCE,whiteBottom=true,
     hitboxes+=`<rect data-square="${square}" x="${p.x}" y="${p.y}" width="40" height="40" fill="transparent"/>`;
   }
   fen.split(' ')[0].split('/').forEach((row,r)=>{let file=0;for(const ch of row){if(/\d/.test(ch)){file+=Number(ch);continue;}const square=String.fromCharCode(97+file)+(8-r),p=point(square,whiteBottom),white=ch===ch.toUpperCase(),fill=white?'#fffaf0':'#26313a',stroke=white?'#39434b':'#101820';
-    if(appearance.pieces==='classic')pieces+=`<text x="${p.x+20}" y="${p.y+32}" text-anchor="middle" font-family="Arial Unicode MS,Apple Symbols,DejaVu Sans,serif" font-size="37" fill="${fill}" stroke="${stroke}" stroke-width=".65" paint-order="stroke">${GLYPH[ch.toLowerCase()]}</text>`;
+    if(appearance.pieces==='classic')pieces+=`<text x="${p.x+20}" y="${p.y+32}" text-anchor="middle" font-family="Arial Unicode MS,Apple Symbols,DejaVu Sans,serif" font-size="37" fill="${fill}" stroke="${stroke}" stroke-width="${white?1.9:.65}" paint-order="stroke">${GLYPH[ch.toLowerCase()]}</text>`;
     else pieces+=`<g transform="translate(${p.x},${p.y})"><path d="${SHAPES[ch.toLowerCase()]}" fill="${appearance.pieces==='outline'?(white?'#fffaf0':'#27323d'):fill}" stroke="${appearance.pieces==='outline'?(white?'#29323b':'#f1e8d7'):stroke}" stroke-width="${appearance.pieces==='outline'?1.6:1.1}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
     file++;}});
   let defs='',lines='';
