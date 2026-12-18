@@ -13,10 +13,10 @@
     <meta property="og:title" content="Chess Weakness Finder">
     <meta property="og:description" content="Find the mistakes you keep making. Free Stockfish analysis of your recent Lichess or Chess.com games.">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#0e1117">
+    <meta name="theme-color" content="#f1f5fa">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="product.css?v=12">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>">
     <style>
         :root {
@@ -165,32 +165,89 @@
             .rowline .lbl, .rowline .lbl.wide { flex-basis: 120px; }
         }
     </style>
-</head>
-<body>
+<style>
+
+body:has(#home:not(.hidden)){background:#f1f5fa;color:#14253b;color-scheme:light}
+body:has(#home:not(.hidden)) .wrap{max-width:1250px;width:92%;padding:0;margin:auto}
+body:has(#home:not(.hidden)) .topbar{border-bottom:2px solid #14253b;margin:0;padding:20px 0}
+body:has(#home:not(.hidden)) .topbar :is(a,button,span){color:#162e47;background:none}
+#home .hero-layout{display:block;padding:0;margin:0}
+#home .hero-copy{display:flex;flex-direction:column;align-items:start;justify-content:center;position:relative;padding:48px 49% 48px 0;min-height:clamp(385px,34vw,530px);isolation:isolate}
+#home .knight{position:absolute;inset:6% 0 6% auto;height:auto;width:45%;mask:none;margin:0;filter:grayscale(1) sepia(.26) hue-rotate(166deg) saturate(1.65);border-radius:50% 50% 0 0 / 68% 68% 0 0}
+#home .knight:before{background-position:50% 18%}
+#home h1,#home h2{font:normal clamp(46px,6.15vw,92px)/.98 Georgia,serif;color:#122942;text-shadow:none;letter-spacing:-.06em;margin:0}
+#home h1 em{color:#345f92}
+#home h2{font-size:clamp(28px,3vw,44px);letter-spacing:-.04em}
+#home :is(p,label,summary,h3,.lesson strong,.lesson span:not(.fork span)){color:#354962}
+#home .hero-description{font:19px/1.45 Georgia,serif;margin:20px 0}
+#home #demo{color:#234f85;background:none;border:0;border-bottom:1px solid;padding:5px 0;border-radius:0}
+#home :is(.analyzer-card,.lesson,.review-promo,.feature-grid article,.faq-section details,.how-section,.recent-panel){background:none;box-shadow:none;border:0;border-top:1px solid #a2b2c6;border-radius:0;padding:24px 0;margin:0}
+#home .analyzer-card{border-top:2px solid #162e47}
+#home .analyzer-card :is(.piece,.subtitle){display:none}
+#home .analyzer-card h2{font-size:30px}
+#form{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.1fr;align-items:end;gap:12px}
+#form .grid2{display:contents}
+#form .field,#form #go{margin:0;min-width:0}
+#form :is(select,input,button){background:#ffffff;color:#14253b;border:1px solid #859bb6;border-radius:2px;height:49px;padding:0 10px;width:100%;font-size:15px}
+#form #go,#home #reveal,#home .review-promo a{background:#204f83;color:white;box-shadow:none;border-radius:2px}
+#home .lesson{justify-content:start;gap:32px}
+#home .fork .d{background:#789bbb}#home .fork .l{background:#e3edf7}
+@media(max-width:950px){#form{grid-template-columns:1fr 1fr}#form #go{grid-column:1/-1}}
+@media(max-width:700px){#home .hero-copy{padding:20px 0 26px}#home .knight{position:relative;inset:auto;width:100%;height:50vw;margin-bottom:18px}#home h1{font-size:11vw}#home .hero-description{font-size:17px;margin:12px 0}#home .lesson{gap:16px;flex-wrap:wrap}#form :is(select,input){font-size:14px;padding:0 4px}}
+
+</style>
+<style>
+
+#home .analyzer-card{max-width:none;width:100%}
+#home .analyzer-card .brand{margin-bottom:16px}
+#home .analyzer-card .note{max-width:none;text-align:left;font-size:14px}
+#home .lesson{display:grid;grid-template-columns:minmax(230px,32%) 1fr;gap:8%;align-items:center;padding:40px 0}
+#home .fork{width:100%;border-radius:0;box-shadow:none}
+#home .fork button{position:relative;display:grid;place-items:center;border:0;border-radius:0;padding:0;aspect-ratio:1;width:100%;min-width:0;background:#e2edf8;color:#0c2036;font:clamp(32px,4vw,56px)/1 "Apple Symbols",serif;transform:none;box-shadow:none}
+#home .fork button:nth-child(odd){background:#8eafce}
+#home .fork button:after{content:attr(data-coord);position:absolute;bottom:2px;left:3px;font:11px system-ui;color:#142d4b;text-shadow:none}
+#home .fork:not(.solved) .sq15,#home .fork.solved .sq12{background:#1c426d;color:#fff}
+#home .fork:not(.solved) .sq15:after,#home .fork.solved .sq12:after{color:white}
+#home .fork.solved :is(.sq1,.sq9){background:#e6a073}
+#home .fork button:is(:hover,:focus-visible){outline:3px solid #983a21;outline-offset:-3px}
+#home #fork-title{text-transform:none}#home .lesson p{font:19px/1.45 Georgia,serif;max-width:45ch;margin:18px 0}
+#home #hint{font:600 16px/1.5 system-ui;color:#244f80;min-height:48px}
+#home #reveal{padding:12px 20px}
+#home .feature-grid article span,#home .eyebrow{color:#2c5280}
+#home .support-panel{background:#172f4a;border-radius:0;border:none;padding:28px}
+#home .support-panel div p{color:#f5f9ff!important} #home .support-panel :is(p,h2,a){color:#f5f9ff}
+#home .support-panel a{background:#f2f7fc;color:#172f4a;border-radius:2px}
+body:has(#home:not(.hidden)) .site-footer,body:has(#home:not(.hidden)) .site-footer a{color:#415671;padding-bottom:22px}
+#home :focus-visible{outline:3px solid #a84b30;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#home .fork.solved .sq12{animation:land .24s ease-out}@keyframes land{from{opacity:.45;scale:.85}}}
+@media(max-width:700px){#home .lesson{grid-template-columns:1fr;gap:24px}#home .fork{max-width:350px;margin:auto}#home .fork button{font-size:38px}#home .lesson p{font-size:17px}}
+
+</style><link rel="stylesheet" href="book.css?v=14"><script defer src="book.js?v=14"></script></head>
+<body class="book index">
     <div class="wrap">
-        <nav class="topbar" aria-label="Main navigation"><a href="./" class="wordmark">♞ <span>Chess Weakness Finder</span></a><div><a href="review.html">Free game review</a><a href="#how-it-works">How it works</a><button id="install" class="action hidden" type="button">Install app</button></div></nav>
+        <nav class="mast" aria-label="Main navigation"><a class="logo" href="./"><span aria-hidden="true">♞</span> Chess Weakness Finder</a><div><a href="./" aria-current="page">Find weaknesses</a><a href="review.html">Game review</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></div><button id="install" class="action hidden" type="button">Install app</button></nav>
         <!-- HOME -->
         <main id="home">
           <div class="hero-layout">
-          <section class="hero-copy">
-            <p class="eyebrow">LESS GUESSING. MORE PURPOSEFUL PRACTICE.</p>
-            <h1>Stop repeating<br>the same <span>mistakes.</span></h1>
-            <p class="hero-description">Your games already show what to work on. Find your recurring chess weaknesses and leave with a seven-day practice plan.</p>
-            <div class="trust-row"><span>✓ Free analysis</span><span>✓ No login</span><span>✓ Runs on your device</span></div>
-            <button type="button" id="demo" class="demo-button">Explore a sample report <span>↗</span></button>
-            <div class="mini-board" aria-hidden="true"><span>♜</span><span></span><span>♝</span><span>♛</span><span></span><span>♞</span><span></span><span>♚</span><span></span><span>♟</span><span></span><span>♟</span><span>♟</span><span></span><span>♟</span><span></span><div class="board-caption">Find the pattern.<br><strong>Change your next move.</strong></div></div>
+          <section class="hero-copy"><div class="knight" aria-hidden="true"></div>
+
+            <h1>Where do your<br>games <em>turn?</em></h1>
+            <p class="hero-description">Stockfish finds patterns in your losses and wins, then builds a week of practice around them.</p>
+
+            <button type="button" id="demo" class="demo-button">View a sample report</button>
+
           </section>
           <section class="card analyzer-card" aria-label="Analyze your games">
             <div class="brand">
-                <span class="piece">♞</span><h2>Find your focus</h2>
+                <span class="piece">♞</span><h2>Analyze your games</h2>
             </div>
             <p class="subtitle">
-                Enter your public chess username. We’ll review your recent games with Stockfish.
+                Choose a platform and enter your public username.
             </p>
             <form id="form">
                 <div class="field">
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username" placeholder="e.g. hikaru" required autofocus>
+                    <input type="text" id="username" name="username" placeholder="e.g. hikaru" required>
                 </div>
                 <div class="grid2">
                     <div class="field">
@@ -219,18 +276,59 @@
                         <option value="100">Last 100 games</option>
                     </select>
                 </div>
-                <button type="submit" class="cta" id="go">Analyze weaknesses</button>
+                <button type="submit" class="cta" id="go">Analyze games</button>
             </form>
             <p class="note">
-                No password needed. Start with 5 games.<br>
-                Analysis time varies with game length and your device. Keep this tab open.
+                Free analysis on your device. No login required.<br>
+                Keep this tab open until the report is ready.
             </p>
           </section>
           </div>
-          <section id="recent" class="recent-panel hidden"><div class="section-heading"><div><p class="eyebrow">SAVED ON THIS DEVICE</p><h2>Your recent check-ins</h2></div><button class="back" id="clear-history" type="button">Clear history</button></div><div id="recent-list"></div><p class="small-print">Up to five summaries are stored in this browser. Reanalyze fetches fresh games; it does not restore the old report.</p></section>
-          <section class="review-promo"><p class="eyebrow">GO DEEPER INTO ONE GAME</p><h2>Replay. Understand. Try a better move.</h2><p>Review every move with Stockfish, an evaluation graph, accuracy estimates and an interactive analysis board. Free, with no daily limit.</p><a class="primary-link" href="review.html">Open free game review →</a></section>
-          <section id="how-it-works" class="how-section"><p class="eyebrow">FROM YOUR GAMES TO YOUR NEXT SESSION</p><h2>Know what to practice. Then practice it.</h2><div class="feature-grid"><article><span>01 / REVIEW</span><h3>See the recurring pattern</h3><p>Find where mistakes cluster: openings, later moves, tactics or time pressure.</p></article><article><span>02 / UNDERSTAND</span><h3>Go back to the position</h3><p>Compare your move with the engine’s suggestion on a board, not just a score.</p></article><article><span>03 / PRACTICE</span><h3>Take a plan with you</h3><p>Download a seven-day routine tailored to the themes flagged in your games.</p></article></div></section>
-          <section class="faq-section"><p class="eyebrow">BEFORE YOU START</p><h2>A few things to know</h2><details><summary>Is this free?</summary><p>Yes. Analysis, your practice plan and saved summaries are free. Optional purchases or support links may be shown separately.</p></details><details><summary>How accurate is the analysis?</summary><p>Stockfish runs short searches on your device. Results can differ from deeper analysis, and theme labels are estimates. Move-number phases are a simple grouping, not a material-based definition. Use a larger sample before drawing conclusions.</p></details><details><summary>Do I need to connect my account?</summary><p>No. Enter a public Lichess or Chess.com username. We fetch public games directly from that service. Your password is never requested.</p></details><details><summary>Can I install this like an app?</summary><p>Yes, on supported browsers. Use Install app when offered, or your browser’s Add to Dock / Add to Home Screen option. Fetching new games requires internet access.</p></details></section>
+          <section class="lesson" aria-labelledby="fork-title">
+<div class="fork" role="group" aria-label="Board detail, files d through h, ranks 8 through 5"></div>
+<div><h2 id="fork-title">Spot the knight fork</h2>
+<p>White to move. Find the square where the knight attacks both the king and the rook.</p>
+<p id="hint" aria-live="polite">Choose a square for the knight on d5.</p>
+<button id="reveal" type="button" aria-pressed="false">Show move</button></div>
+</section>
+<script>
+(()=>{
+ const board=document.querySelector(".fork"), hint=document.getElementById("hint"), reveal=document.getElementById("reveal");
+ const prompt=hint.textContent;
+ const pieces={1:["♚","black king"],9:["♜","black rook"],15:["♞","white knight"]};
+ const squares=Array.from({length:20},(_,i)=>{
+   const square=document.createElement("button");
+   const coord="defgh"[i%5]+(8-Math.floor(i/5));
+   square.type="button";
+   square.className="sq"+i;
+   square.dataset.coord=coord;
+   square.onclick=()=>{
+     if(board.classList.contains("solved"))return;
+     if(i===12){solve(true);return}
+     hint.textContent=i===6?"Ne7 misses the fork. Try the other knight move.":i===15?prompt:"The knight cannot reach "+coord+" from d5. Try two squares across and one up.";
+   };
+   board.append(square);
+   return square;
+ });
+ function solve(on){
+   board.classList.toggle("solved",on);
+   squares.forEach((square,i)=>{
+     const piece=on&&i===12?pieces[15]:on&&i===15?null:pieces[i];
+     square.textContent=piece?.[0]||"";
+     square.setAttribute("aria-label",square.dataset.coord+(piece?", "+piece[1]:""));
+   });
+   reveal.setAttribute("aria-pressed",String(on));
+   reveal.textContent=on?"Reset position":"Show move";
+   hint.textContent=on?"Nf6+ checks the king on e8 and attacks the rook on h7.":prompt;
+ }
+ reveal.onclick=()=>solve(!board.classList.contains("solved"));
+ solve(false);
+})();
+</script>
+<section id="recent" class="recent-panel hidden"><div class="section-heading"><div><p class="eyebrow">SAVED ON THIS DEVICE</p><h2>Your recent check-ins</h2></div><button class="back" id="clear-history" type="button">Clear history</button></div><div id="recent-list"></div><p class="small-print">Up to five summaries are stored in this browser. Reanalyze fetches fresh games; it does not restore the old report.</p></section>
+          <section class="review-promo"><h2>Review a single game</h2><p>Review every move with Stockfish, an evaluation graph, accuracy estimates and an interactive analysis board. Free, with no daily limit.</p><a class="primary-link" href="review.html">Open game review</a></section>
+          <section id="how-it-works" class="how-section"><h2>How the analysis works</h2><div class="feature-grid"><article><span>01 / REVIEW</span><h3>See the recurring pattern</h3><p>Find where mistakes cluster: openings, later moves, tactics or time pressure.</p></article><article><span>02 / UNDERSTAND</span><h3>Go back to the position</h3><p>Compare your move with the engine’s suggestion on a board, not just a score.</p></article><article><span>03 / PRACTICE</span><h3>Take a plan with you</h3><p>Download a seven-day routine tailored to the themes flagged in your games.</p></article></div></section>
+          <section class="faq-section"><h2>Common questions</h2><details><summary>Is this free?</summary><p>Yes. Analysis, your practice plan and saved summaries are free. Optional purchases or support links may be shown separately.</p></details><details><summary>How accurate is the analysis?</summary><p>Stockfish runs short searches on your device. Results can differ from deeper analysis, and theme labels are estimates. Move-number phases are a simple grouping, not a material-based definition. Use a larger sample before drawing conclusions.</p></details><details><summary>Do I need to connect my account?</summary><p>No. Enter a public Lichess or Chess.com username. We fetch public games directly from that service. Your password is never requested.</p></details><details><summary>Can I install this like an app?</summary><p>Yes, on supported browsers. Use Install app when offered, or your browser’s Add to Dock / Add to Home Screen option. Fetching new games requires internet access.</p></details></section>
           <div id="home-commerce"></div>
         </main>
 
@@ -254,6 +352,6 @@
         </footer>
     </div>
 
-    <script type="module" src="app.js?v=20261022-review1"></script>
+    <script type="module" src="app.js?v=14"></script>
 </body>
 </html>

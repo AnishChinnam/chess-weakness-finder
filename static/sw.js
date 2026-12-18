@@ -1,13 +1,53 @@
-const CACHE='cwf-shell-v6';
-const ASSETS=['./appearance.js','./review.html','./review.js','./review-core.js','./review.css','./','./index.html','./app.js','./product.js','./config.js','./engine.js','./product.css','./manifest.webmanifest','./icon-192.png','./icon-512.png','./vendor/chess.js','./vendor/stockfish.js','./vendor/stockfish.wasm.js','./vendor/stockfish.wasm','./privacy.html','./about.html','./info.css'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('cwf-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+const RELEASE = 14;
+const CACHE = 'cwf-shell-v' + RELEASE;
+const ASSETS = [
+  './','./index.html','./review.html','./about.html','./privacy.html',
+  './book.css?v=14','./book.js?v=14','./product.css?v=12','./review.css?v=13',
+  './app.js?v=14','./review.js?v=14','./appearance.js?v=13','./review-core.js',
+  './product.js','./config.js','./engine.js','./knight.jpg','./manifest.webmanifest',
+  './icon-192.png','./icon-512.png','./vendor/chess.js','./vendor/stockfish.js',
+  './vendor/stockfish.wasm.js','./vendor/stockfish.wasm'
+];
+const files = new Map(ASSETS.map(path=>{
+  const url=new URL(path,self.registration.scope);
+  return [url.pathname,url.href];
+}));
+
+self.addEventListener('install', event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    await cache.addAll([...files.values()].map(url=>new Request(url,{cache:'reload'})));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    await self.clients.claim();
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(key=>key.startsWith('cwf-shell-')&&key!==CACHE).map(key=>caches.delete(key)));
+  })());
+});
+self.addEventListener('message',event=>{
+  if(event.data==='cwf-release')event.ports[0]?.postMessage({release:RELEASE});
+});
 self.addEventListener('fetch',event=>{
-  const url=new URL(event.request.url);
-  // Never cache player API requests, analytics, checkout, or third-party pages.
-  if(event.request.method!=='GET'||url.origin!==self.location.origin||!ASSETS.some(path=>new URL(path,self.registration.scope).pathname===url.pathname))return;
-  event.respondWith(fetch(event.request).then(response=>{
-    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)));}
-    return response;
-  }).catch(()=>caches.match(event.request,{ignoreSearch:true}).then(cached=>cached||Response.error())));
+  const request=event.request;
+  const url=new URL(request.url);
+  const key=files.get(url.pathname);
+  if(request.method!=='GET'||url.origin!==self.location.origin||!key)return;
+  // Revalidate history navigations. Never persist query strings containing
+  // player names or choose a fallback from a previous release.
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    if(request.mode==='navigate'){
+      try{
+        const response=await fetch(request,{cache:'no-cache'});
+        if(response.status<500)return response;
+        return (await cache.match(key))||response;
+      }catch{
+        return (await cache.match(key))||Response.error();
+      }
+    }
+    return (await cache.match(key))||fetch(request,{cache:'no-cache'});
+  })());
 });

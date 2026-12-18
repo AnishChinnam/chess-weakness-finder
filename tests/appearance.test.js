@@ -5,8 +5,9 @@ import {reviewBoard,normalizeAppearance,loadAppearance,saveAppearance} from '../
 import {classifyMove,sacrificeCandidates} from '../static/review-core.js';
 import {Engine} from '../static/engine.js';
 test('appearance survives bad storage and rejects injected theme values',()=>{
-  assert.equal(loadAppearance({getItem(){throw Error();}}).board,'green');
-  assert.equal(normalizeAppearance({board:'<script>',badges:'false'}).board,'green');
+  assert.equal(loadAppearance({getItem(){throw Error();}}).board,'ocean');
+  assert.equal(normalizeAppearance({board:'<script>',badges:'false'}).board,'ocean');
+  assert.equal(normalizeAppearance({board:'green'}).board,'green');
   assert.equal(saveAppearance({setItem(){throw Error();}},{board:'ocean'}),false);
 });
 test('move badges sit on the destination for either orientation and disappear in variations',()=>{
