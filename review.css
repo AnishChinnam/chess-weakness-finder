@@ -135,3 +135,14 @@
 @media(max-width:370px){.replay-controls{gap:4px}.review .replay-controls button{font-size:13px}}
 .review .roster button{transition:background .18s,border-color .18s,box-shadow .18s}
 .review button{transition:filter .15s,background-color .15s}
+.tour{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.review .tour label{margin:0;font-weight:500}
+.review .tour select{width:auto;max-width:55%;padding:9px;font-size:15px}
+#tour-count{margin-left:auto;font-size:13px;color:var(--dim)}
+#moment-track{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 15px}
+#moment-track button{min-height:36px;min-width:30px;flex:1;padding:3px;color:var(--dim);background:transparent;border:0;border-bottom:3px solid var(--rule);border-radius:0}
+#moment-track button[aria-current=step]{background:var(--wash);border-color:var(--accent);color:var(--accent)}
+#moment-track button:hover{background:var(--wash)}
+#review-board [data-move-badge]{transform-box:fill-box;transform-origin:center}
+.review .label-good{color:var(--ok)}
+@media(prefers-reduced-motion:no-preference){.review .replay-controls button:active,#continue:active{transform:scale(.97)}.review .replay-controls button,#continue{transition:transform .12s,background-color .15s}}
