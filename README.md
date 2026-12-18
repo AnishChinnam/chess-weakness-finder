@@ -102,6 +102,11 @@ root github.io origin, so no restrictive robots rules are added.
 
 ## Free game review
 
+Recent game imports put your pieces at the bottom using the account name from the import. For a pasted game, choose **I played** before starting. Flip rotates the board without changing whose moves the coach identifies as yours.
+
+**Key moments** highlights major swings, strong moves and checkmate in chronological order. It prioritizes the player's decisions and caps the tour at nine stops. Choose **Every move**, use the board arrows or select any move in the score to step through the full game. Motion respects the device’s reduced-motion preference.
+
+
 Open [Game Review](https://anishchinnam.github.io/chess-weakness-finder/review.html).
 Import a single PGN (paste or file) or select a recent public Lichess/Chess.com
 blitz/rapid game. Stockfish evaluates both players and supplies move labels,
