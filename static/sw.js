@@ -1,9 +1,9 @@
-const RELEASE = 15;
+const RELEASE = 16;
 const CACHE = 'cwf-shell-v' + RELEASE;
 const ASSETS = [
   './','./index.html','./review.html','./about.html','./privacy.html',
-  './book.css?v=14','./book.js?v=15','./product.css?v=12','./review.css?v=15',
-  './app.js?v=14','./review.js?v=15','./highlights.js?v=15','./appearance.js?v=15','./review-core.js',
+  './book.css?v=14','./book.js?v=16','./product.css?v=12','./review.css?v=15',
+  './app.js?v=16','./review.js?v=15','./highlights.js?v=15','./appearance.js?v=15','./review-core.js',
   './product.js','./config.js','./engine.js','./knight.jpg','./manifest.webmanifest',
   './icon-192.png','./icon-512.png','./vendor/chess.js','./vendor/stockfish.js',
   './vendor/stockfish.wasm.js','./vendor/stockfish.wasm'
