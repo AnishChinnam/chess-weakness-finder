@@ -746,6 +746,7 @@ function bindReport() {
   const link = lastReport.demo ? base.split(/[?#]/)[0] + '?demo=1' : shareUrl(lastParams, base);
   const slug = lastReport.username.replace(/[^\w-]/g, "_");
   if ($("demo-start")) $("demo-start").onclick = goHome;
+  bindPractice(lastReport);
   $("print-plan").onclick = () => {
     track('Plan download');
     saveBlob(new Blob([printablePlan(lastReport)], {type:'text/html'}),slug+'-7-day-plan.html');
@@ -867,4 +868,36 @@ function demoReport() {
   const c=new Chess(); for(const move of ['e4','e5','Nf3','Nc6','Bc4','Nf6']) c.move(move);
   const example=decorateMistake({game_num:2,move_number:4,move_label:'4.',phase:'opening',theme:'opening',opening:'Italian Game',fen_before:c.fen(),played_uci:'f3e5',best_uci:'d2d3',played_san:'Nxe5',best_san:'d3',played_eval:-160,best_eval:30,drop:0.35,orientation:true});
   return {demo:true,username:'sample-player',site:'Lichess',time_control:'blitz & rapid',games_analyzed:5,requested_games:5,total_mistakes:12,total_inaccuracies:8,avg_mistakes:2.4,weaknesses:[{key:'hung',name:'Hanging pieces',tip:THEME_META.hung.tip,count:6},{key:'opening',name:'Opening mistakes',tip:THEME_META.opening.tip,count:4},{key:'endgame',name:'Endgame technique',tip:THEME_META.endgame.tip,count:2}],time_trouble:{count:4,pct:40,sampled:10},has_clock:true,phase_breakdown:[{phase:'middlegame',count:7,time_trouble:3},{phase:'opening',count:4,time_trouble:0},{phase:'endgame',count:1,time_trouble:1}],worst_openings:[['Italian Game',5],['Queen’s Gambit',4]],losing_openings:[['Italian Game',2]],key_mistakes:[example],opening_weaknesses:[],opening_samples:{'Italian Game':3,'Queen’s Gambit':2}};
+}
+
+function bindPractice(report) {
+  const storageKey = 'cwf-practice-v1';
+  const focus = report.weaknesses?.[0]?.key || 'general';
+  const boxes = [...document.querySelectorAll('[data-practice]')];
+  function read() {
+    try { return JSON.parse(localStorage.getItem(storageKey)) || {}; }
+    catch { return {}; }
+  }
+  const saved = read()[focus];
+  boxes.forEach(box => { box.checked = Array.isArray(saved) && saved.includes(box.dataset.practice); });
+  function refresh(persist = false) {
+    const completed = boxes.filter(b => b.checked).map(b => b.dataset.practice);
+    const next = boxes.find(b => !b.checked);
+    let status = completed.length + '/7 days completed · ' + (next
+      ? 'Next up — ' + next.closest('article').querySelector('h3').textContent
+      : 'Week complete. Analyze fresh games to choose your next focus.');
+    if (persist) {
+      try { localStorage.setItem(storageKey, JSON.stringify({...read(), [focus]:completed})); }
+      catch { status += ' Progress could not be saved.'; }
+    }
+    $('practice-status').textContent = status;
+  }
+  boxes.forEach(box => box.onchange = () => refresh(true));
+  $('reset-practice').onclick = () => {
+    try { localStorage.removeItem(storageKey); }
+    catch { $('practice-status').textContent = 'Storage unavailable.'; return; }
+    boxes.forEach(b => b.checked = false);
+    refresh();
+  };
+  refresh();
 }

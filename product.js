@@ -27,7 +27,7 @@ export function trainingPlan(report) {
   ];
 }
 export function renderTrainingPlan(report) {
-  return `<section class="plan-section"><div class="section-heading"><div><p class="eyebrow">YOUR NEXT MOVE</p><h2>A week of focused practice</h2></div><button class="action" id="print-plan" type="button">Save / print plan</button></div><p class="section-intro">A practical routine based on this sample. 15–30 minutes a day.</p><div class="plan-grid">${trainingPlan(report).map(d=>`<article class="plan-day"><span class="day-label">DAY ${d.day} · ${d.minutes} MIN</span><h3>${escapeHtml(d.title)}</h3><p>${escapeHtml(d.task)}</p>${d.url ? `<a href="${d.url}" target="_blank" rel="noopener">Open practice →</a>` : ''}</article>`).join('')}</div></section>`;
+  return `<section class="plan-section"><div class="section-heading"><div><p class="eyebrow">YOUR NEXT MOVE</p><h2>A week of focused practice</h2></div><button class="action" id="print-plan" type="button">Save / print plan</button></div><p class="section-intro">A practical routine based on this sample. 15–30 minutes a day.</p><p id="practice-status" aria-live="polite"></p><button type="button" class="action" id="reset-practice">Reset all practice</button><div class="plan-grid">${trainingPlan(report).map(d=>`<article class="plan-day"><span class="day-label">DAY ${d.day} · ${d.minutes} MIN</span><h3>${escapeHtml(d.title)}</h3><p>${escapeHtml(d.task)}</p>${d.url ? `<a href="${d.url}" target="_blank" rel="noopener">Open practice →</a>` : ''}<div><label><input type="checkbox" data-practice="${d.day}" style="width:auto"> Completed</label></div></article>`).join('')}</div></section>`;
 }
 export function renderCommerce(config) {
   const tip=safeUrl(config.tipUrl), shop=safeUrl(config.shop?.url);
