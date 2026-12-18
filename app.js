@@ -1,3 +1,4 @@
+import {BOARD_THEMES,loadAppearance,DEFAULT_APPEARANCE} from "./appearance.js?v=13";
 import { Chess } from "./vendor/chess.js";
 import { Engine } from "./engine.js?v=20261022d";
 import { CONFIG } from "./config.js";
@@ -232,6 +233,8 @@ function uciSquare(s) {
 
 let boardId = 0;
 function renderBoardSvg(fen, whiteBottom, arrows) {
+  let palette=BOARD_THEMES[DEFAULT_APPEARANCE.board];
+  try {palette=BOARD_THEMES[loadAppearance(window.localStorage).board];} catch {}
   const prefix = "board-" + (++boardId) + "-";
   const size = 320, sq = size / 8;
   const boardPart = fen.split(" ")[0];
@@ -242,7 +245,7 @@ function renderBoardSvg(fen, whiteBottom, arrows) {
     for (let file = 0; file < 8; file++) {
       const p = squareXY(file, rank, whiteBottom, sq);
       const light = (file + rank) % 2 === 1;
-      squares += '<rect x="' + p.x + '" y="' + p.y + '" width="' + sq + '" height="' + sq + '" fill="' + (light ? "#f0d9b5" : "#b58863") + '"/>';
+      squares += '<rect x="' + p.x + '" y="' + p.y + '" width="' + sq + '" height="' + sq + '" fill="' + (light ? palette.light : palette.dark) + '"/>';
     }
   }
 
@@ -673,37 +676,37 @@ function renderShareImage(r, url) {
   const x = c.getContext("2d");
   const font = (w, s) => w + " " + s + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
   const bg = x.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, "#161b22"); bg.addColorStop(1, "#0e1117");
+  bg.addColorStop(0, "#f1f5fa"); bg.addColorStop(1, "#f1f5fa");
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   const accent = x.createLinearGradient(0, 0, W, 0);
-  accent.addColorStop(0, "#7c9cff"); accent.addColorStop(1, "#5ce0c6");
+  accent.addColorStop(0, "#214f81"); accent.addColorStop(1, "#214f81");
   x.fillStyle = accent; x.fillRect(0, 0, W, 8);
 
-  x.fillStyle = "#8b949e"; x.font = font(600, 26);
+  x.fillStyle = "#405971"; x.font = font(600, 26);
   x.fillText("♞ CHESS WEAKNESS FINDER" + (r.demo ? ' · ILLUSTRATIVE SAMPLE' : ''), 64, 80);
-  x.fillStyle = "#e6edf3"; x.font = font(800, 58);
+  x.fillStyle = "#142c46"; x.font = "58px Georgia, serif";
   x.fillText(r.username.length > 22 ? r.username.slice(0, 21) + "…" : r.username, 64, 160);
-  x.fillStyle = "#8b949e"; x.font = font(400, 26);
+  x.fillStyle = "#405971"; x.font = font(400, 26);
   x.fillText(r.games_analyzed + " " + r.time_control + " games on " + r.site + " · " + r.avg_mistakes + " mistakes per game", 64, 205);
 
-  x.fillStyle = "#e6edf3"; x.font = font(700, 30);
+  x.fillStyle = "#142c46"; x.font = font(700, 30);
   x.fillText("Top recurring weaknesses", 64, 285);
   const max = r.weaknesses.length ? r.weaknesses[0].count : 1;
   r.weaknesses.forEach((w, i) => {
     const y = 330 + i * 80;
-    x.fillStyle = "#7c9cff"; x.font = font(700, 28); x.fillText("#" + (i + 1), 64, y + 22);
-    x.fillStyle = "#e6edf3"; x.font = font(600, 28); x.fillText(w.name, 130, y + 22);
-    x.fillStyle = "#8b949e"; x.textAlign = "right"; x.fillText(w.count + "×", W - 64, y + 22); x.textAlign = "left";
-    x.fillStyle = "#0d1117"; x.fillRect(130, y + 38, W - 194, 12);
+    x.fillStyle = "#214f81"; x.font = font(700, 28); x.fillText("#" + (i + 1), 64, y + 22);
+    x.fillStyle = "#142c46"; x.font = font(600, 28); x.fillText(w.name, 130, y + 22);
+    x.fillStyle = "#405971"; x.textAlign = "right"; x.fillText(w.count + "×", W - 64, y + 22); x.textAlign = "left";
+    x.fillStyle = "#e1ebf5"; x.fillRect(130, y + 38, W - 194, 12);
     const bar = x.createLinearGradient(130, 0, W - 64, 0);
-    bar.addColorStop(0, "#ff8a5c"); bar.addColorStop(1, "#ff6b6b");
+    bar.addColorStop(0, "#345f92"); bar.addColorStop(1, "#345f92");
     x.fillStyle = bar; x.fillRect(130, y + 38, (W - 194) * (w.count / max), 12);
   });
   if (!r.weaknesses.length) {
-    x.fillStyle = "#5ce0c6"; x.font = font(600, 30); x.fillText("No mistakes flagged — clean games!", 64, 345);
+    x.fillStyle = "#214f81"; x.font = font(600, 30); x.fillText("No mistakes flagged — clean games!", 64, 345);
   }
 
-  x.fillStyle = "#8b949e"; x.font = font(400, 24);
+  x.fillStyle = "#405971"; x.font = font(400, 24);
   x.fillText("Find yours free → " + url.replace(/^https?:\/\//, "").split(/[?#]/)[0].replace(/\/$/, ""), 64, H - 48);
   return new Promise(resolve => c.toBlob(resolve, "image/png"));
 }
@@ -839,7 +842,6 @@ if (typeof document !== "undefined" && document.getElementById("form")) {
   let installPrompt;
   window.addEventListener('beforeinstallprompt', e=>{e.preventDefault();installPrompt=e;$("install").classList.remove('hidden');});
   $("install").addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$("install").classList.add('hidden');}});
-  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
   // Shared links (?u=…&site=…) prefill the form and start right away.
   const shared = paramsFromQuery(location.search);
