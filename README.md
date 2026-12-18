@@ -1,6 +1,10 @@
 # Chess Weakness Finder
 
-## October 2026 update
+[Try a sample report](https://anishchinnam.github.io/chess-weakness-finder/?demo=1) · [Review a game](https://anishchinnam.github.io/chess-weakness-finder/review.html)
+
+Use **Review sample game** to analyze a short checkmate with Stockfish. Switch between guided feedback, calculation practice and quick tips, then explore your own legal moves. The board and analysis run in your browser.
+
+## Features
 
 The app now includes a responsive landing page, an explicitly labeled sample report (`?demo=1`), personalized seven-day practice plans, local recent-analysis summaries, and an installable web-app shell. Stockfish uses WebAssembly where supported, with the original JavaScript engine as a fallback. A buffered first UCI command was fixed by terminating commands with newlines.
 
