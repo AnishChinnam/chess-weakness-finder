@@ -1,5 +1,21 @@
 # Chess Weakness Finder
 
+[Practice and mobile testing](docs/practice.md) · [Watch the demo](docs/demo.gif)
+
+<details>
+<summary>Architecture and recorded walkthrough</summary>
+
+```mermaid
+flowchart LR
+Games --> Stockfish --> Analysis --> Review
+Analysis --> Weaknesses --> Plan --> Progress
+Progress --> BrowserStorage
+```
+
+![Sample workflow](docs/demo.gif)
+
+</details>
+
 [Try a sample report](https://anishchinnam.github.io/chess-weakness-finder/?demo=1) · [Review a game](https://anishchinnam.github.io/chess-weakness-finder/review.html)
 
 Use **Review sample game** to analyze a short checkmate with Stockfish. Switch between guided feedback, calculation practice and quick tips, then explore your own legal moves. The board and analysis run in your browser.
