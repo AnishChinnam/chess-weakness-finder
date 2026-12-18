@@ -1,4 +1,4 @@
-import {BOARD_THEMES,loadAppearance,DEFAULT_APPEARANCE} from "./appearance.js?v=13";
+import {BOARD_THEMES,loadAppearance,DEFAULT_APPEARANCE} from "./appearance.js?v=15";
 import { Chess } from "./vendor/chess.js";
 import { Engine } from "./engine.js?v=20261022d";
 import { CONFIG } from "./config.js";
