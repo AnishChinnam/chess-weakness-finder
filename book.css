@@ -61,3 +61,34 @@ body.book :is(.wrap,.shell),body.book>.mast{width:min(92%,1250px);max-width:1250
 #results .rtitle{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){.book *,.book *:before,.book *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* A photographic cover shares the opening spread with the game picker. */
+.book.index #home .hero-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:0;align-items:stretch;margin:32px 0 42px;background:var(--sheet);border:1px solid var(--rule)}
+.book.index #home .hero-copy{overflow:hidden;justify-content:end;min-height:540px;padding:38px;background:#111c29}
+.book.index #home .knight{inset:0;position:absolute;height:100%;width:100%;border-radius:0;z-index:-1;filter:grayscale(.85)}
+.book.index #home .knight:before{background-position:50% 20%}
+.book.index #home .hero-copy:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#081527 0%,#0c1c32d9 34%,transparent 78%);z-index:-1;pointer-events:none}
+body.book.index #home .hero-copy h1{color:white;font-size:clamp(46px,4.6vw,72px);letter-spacing:-.05em}
+.book.index #home h1 em{color:#bad9fc}
+body.book.index #home .hero-copy .hero-description{color:#e8eff6;font:16px/1.55 system-ui;margin:16px 0 12px;max-width:410px}
+body.book.index #home #demo{color:white;font-size:15px}
+.book.index #home .analyzer-card{margin:0;padding:clamp(24px,3.3vw,52px)!important;align-self:center;border:none}
+.book.index #home .analyzer-card h2{font-size:clamp(30px,3vw,44px);color:var(--ink)}
+.book.index #home .analyzer-card .subtitle{display:block;font-size:15px;color:var(--dim);margin:8px 0 24px}
+.book.index #form{grid-template-columns:1fr 1fr;gap:18px 14px}
+.book.index #form>.field,.book.index #go{grid-column:1/-1}
+.book.index #form :is(input,select,button){border-radius:6px;font-size:16px;padding:0 12px}
+.book.index #form label{font-weight:550;color:var(--ink)}
+.book.index #form #go{background:var(--accent);color:var(--on);font-weight:650;border:none;margin-top:4px}
+.book.index #form #go:hover{filter:brightness(1.12)}
+@media(max-width:850px){
+ .book.index #home .hero-layout{grid-template-columns:1fr;margin:16px 0 26px}
+ .book.index #home .hero-copy{min-height:278px;padding:24px 20px}
+ .book.index #home .knight{width:72%;left:auto;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+ .book.index #home .hero-copy:after{background:linear-gradient(0deg,#081527 0%,#0c1c32ca 42%,transparent)}
+ body.book.index #home .hero-copy h1{font-size:clamp(36px,8vw,56px)}
+ body.book.index #home .hero-copy .hero-description{font-size:14px;max-width:340px;margin:12px 0 5px}
+ .book.index #home .analyzer-card{padding:24px 18px!important}
+ .book.index #form{gap:12px}
+ .book.index #form :is(select,input){padding:0 6px}
+}
