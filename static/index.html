@@ -222,7 +222,7 @@ body:has(#home:not(.hidden)) .site-footer,body:has(#home:not(.hidden)) .site-foo
 @media(prefers-reduced-motion:no-preference){#home .fork.solved .sq12{animation:land .24s ease-out}@keyframes land{from{opacity:.45;scale:.85}}}
 @media(max-width:700px){#home .lesson{grid-template-columns:1fr;gap:24px}#home .fork{max-width:350px;margin:auto}#home .fork button{font-size:38px}#home .lesson p{font-size:17px}}
 
-</style><link rel="stylesheet" href="book.css?v=17"><script defer src="book.js?v=17"></script></head>
+</style><link rel="stylesheet" href="book.css?v=18"><script defer src="book.js?v=18"></script></head>
 <body class="book index">
     <div class="wrap">
         <nav class="mast" aria-label="Main navigation"><a class="logo" href="./"><span aria-hidden="true">♞</span> Chess Weakness Finder</a><div><a href="./" aria-current="page">Find weaknesses</a><a href="review.html">Game review</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></div><button id="install" class="action hidden" type="button">Install app</button></nav>
@@ -235,6 +235,7 @@ body:has(#home:not(.hidden)) .site-footer,body:has(#home:not(.hidden)) .site-foo
             <p class="hero-description">Stockfish finds patterns in your losses and wins, then builds a week of practice around them.</p>
 
             <button type="button" id="demo" class="demo-button">View a sample report</button>
+            <a class="try-fork" href="#puzzle">Try a knight puzzle ↓</a>
 
           </section>
           <section class="card analyzer-card" aria-label="Analyze your games">
@@ -284,7 +285,7 @@ body:has(#home:not(.hidden)) .site-footer,body:has(#home:not(.hidden)) .site-foo
             </p>
           </section>
           </div>
-          <section class="lesson" aria-labelledby="fork-title">
+          <section class="lesson" id="puzzle" aria-labelledby="fork-title">
 <div class="fork" role="group" aria-label="Board detail, files d through h, ranks 8 through 5"></div>
 <div><h2 id="fork-title">Spot the knight fork</h2>
 <p>White to move. Find the square where the knight attacks both the king and the rook.</p>
@@ -310,6 +311,11 @@ body:has(#home:not(.hidden)) .site-footer,body:has(#home:not(.hidden)) .site-foo
    board.append(square);
    return square;
  });
+ const arrows=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ arrows.setAttribute('viewBox','0 0 500 400');
+ arrows.setAttribute('aria-hidden','true');
+ arrows.innerHTML='<defs><marker id="fork-arrow" markerWidth="3" markerHeight="3" refX="2" refY="1.5" orient="auto"><path d="M0 0L3 1.5L0 3Z" fill="#ae441f"/></marker></defs><g fill="none" stroke="#ae441f" stroke-width="9" stroke-linecap="round" marker-end="url(#fork-arrow)"><path d="M230 210L172 94"/><path d="M290 230L406 172"/></g>';
+ board.append(arrows);
  function solve(on){
    board.classList.toggle("solved",on);
    squares.forEach((square,i)=>{
@@ -317,6 +323,12 @@ body:has(#home:not(.hidden)) .site-footer,body:has(#home:not(.hidden)) .site-foo
      square.textContent=piece?.[0]||"";
      square.setAttribute("aria-label",square.dataset.coord+(piece?", "+piece[1]:""));
    });
+   if(on){
+     const knight=document.createElement("span");
+     knight.className="moving-knight";
+     knight.textContent=pieces[15][0];
+     squares[12].replaceChildren(knight);
+   }
    reveal.setAttribute("aria-pressed",String(on));
    reveal.textContent=on?"Reset position":"Show move";
    hint.textContent=on?"Nf6+ checks the king on e8 and attacks the rook on h7.":prompt;
