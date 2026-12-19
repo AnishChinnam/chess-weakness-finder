@@ -13,7 +13,7 @@ addEventListener('storage',syncSurface);
 // Register from every entry point, including About and Privacy. A history
 // restore from the same release must preserve the active game and form state.
 if ('serviceWorker' in navigator) {
-  const release = 17;
+  const release = 18;
   const workers = navigator.serviceWorker;
   workers.register('./sw.js', {updateViaCache:'none'}).catch(()=>{});
   let reloading = false;
@@ -33,4 +33,29 @@ if ('serviceWorker' in navigator) {
   addEventListener('pageshow', event=>{
     if(event.persisted || performance.getEntriesByType('navigation')[0]?.type==='back_forward') checkRestoredPage();
   });
+}
+
+// A small viewing-angle change on the photograph, independent of the controls.
+const cover=document.querySelector('#home .hero-copy');
+if(cover){
+  const photo=cover.querySelector('.knight');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let x=0,y=0,frame=0;
+  function paint(){
+    frame=0;
+    photo.style.transform=reduce.matches?'none':
+      'perspective(950px) scale(1.09) rotateX('+(-y*6)+'deg) rotateY('+x*7+'deg)';
+    photo.style.setProperty('--shine',(x*44)+'%');
+  }
+  function reset(){x=0;y=0;paint()}
+  cover.addEventListener('pointermove',event=>{
+    if(event.pointerType==='touch'||reduce.matches)return;
+    const box=cover.getBoundingClientRect();
+    x=(event.clientX-box.left)/box.width-.5;
+    y=(event.clientY-box.top)/box.height-.5;
+    if(!frame)frame=requestAnimationFrame(paint);
+  });
+  cover.addEventListener('pointerleave',reset);
+  reduce.addEventListener('change',reset);
+  reset();
 }
