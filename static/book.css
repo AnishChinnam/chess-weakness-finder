@@ -124,3 +124,6 @@ body.book.index #home #demo{color:white;font-size:15px}
  }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+body:has(#home.hidden) project-cover{display:none}
+body.book.index #home :is(h1,h2,h3,.lesson strong,#fork-title,.lesson p){font-family:system-ui,sans-serif!important;letter-spacing:-.032em}
+body.book.index #home h1 em{font-style:normal}
