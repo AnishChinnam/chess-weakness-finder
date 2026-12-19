@@ -1,3 +1,4 @@
+import {forecast, timeline} from "./forecast.js";
 import {BOARD_THEMES,loadAppearance,DEFAULT_APPEARANCE} from "./appearance.js?v=15";
 import { Chess } from "./vendor/chess.js";
 import { Engine } from "./engine.js?v=20261022d";
@@ -294,7 +295,7 @@ function decorateMistake(m) {
 // ---------------------------------------------------------------------------
 // Main analysis
 // ---------------------------------------------------------------------------
-async function analyze(params, hooks, { engineFactory = signal => new Engine(signal), fetchGames } = {}) {
+async function analyze(params, hooks, { engineFactory = signal => new Engine(signal), fetchGames, onLabels } = {}) {
   const { username, site, timeControl, numGames } = params;
   const games = fetchGames ? await fetchGames(params) : site === "chesscom"
     ? await fetchChesscom(username, numGames, timeControl, hooks.signal)
@@ -448,6 +449,7 @@ async function analyze(params, hooks, { engineFactory = signal => new Engine(sig
     engine.quit();
   }
 
+  onLabels?.(timeline(keyMistakes));
   keyMistakes.sort((a, b) => b.drop - a.drop);
   const top = keyMistakes.slice(0, 8).map(decorateMistake);
 
@@ -479,6 +481,7 @@ async function analyze(params, hooks, { engineFactory = signal => new Engine(sig
     total_mistakes: totalMistakes,
     total_inaccuracies: totalInaccuracies,
     avg_mistakes: Math.round((totalMistakes / gamesAnalyzed) * 10) / 10,
+    forecast: forecast(timeline(keyMistakes)),
     weaknesses: weaknesses,
     time_trouble: timeTrouble,
     has_clock: mistakesWithClock > 0,
@@ -626,6 +629,7 @@ function renderReport(r) {
     '<button type="button" class="action" id="share-image">🖼 Save share image</button>' +
     '<button type="button" class="action" id="download-json">⬇ Download data</button>' +
     "</div>" +
+    renderForecast(r.forecast) +
     weaknessHtml +
     renderTrainingPlan(r) +
     renderCommerce(CONFIG) +
@@ -900,4 +904,11 @@ function bindPractice(report) {
     refresh();
   };
   refresh();
+}
+
+function renderForecast(f) {
+  if (!f) return '<p class="note">A personal forecast needs at least five games with a qualifying mistake. Try analyzing more games.</p>';
+  const topic=THEME_META[f.pick];
+  const score=f.tested ? 'Across '+f.tested+' later games, the sequence model matched '+f.hits+' and the most frequent theme matched '+f.baseline+'.' : 'One more qualifying game will start the comparison.';
+  return '<section class="section forecast"><h2>Practice next</h2><h3>'+topic.name+'</h3><p>'+topic.tip+'</p><details><summary>Why this theme?</summary><p>We use the largest qualifying mistake in each of '+f.seen+' games, oldest first. '+score+' Each prediction uses only earlier games. We use the sequence model after five scored predictions if it beats the frequency baseline.</p><p>Current choice — '+(f.useModel?'sequence model':'most frequent theme')+'. This predicts a theme if a mistake occurs, not whether you will make one.</p></details></section>';
 }

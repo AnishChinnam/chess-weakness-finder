@@ -1,5 +1,7 @@
 # Chess Weakness Finder
 
+[Next-theme forecasting · 300-game comparison](docs/forecast.md)
+
 [Practice and mobile testing](docs/practice.md) · [Watch the demo](docs/demo.gif)
 
 <details>
