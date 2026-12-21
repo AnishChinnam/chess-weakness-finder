@@ -6,11 +6,9 @@
     "build": "node scripts/build-static.mjs",
     "test": "node --test tests/*.test.js",
     "start": "python3 -m http.server 8000 --directory static",
-    "build:effects": "esbuild effects/entrance.js effects/mist.js effects/coach-motion.js --bundle --minify --format=esm --target=es2022 --legal-comments=inline --outdir=static"
+    "build:effects": "esbuild effects/entrance.js effects/coach-motion.js --bundle --minify --format=esm --target=es2022 --legal-comments=inline --outdir=static"
   },
   "dependencies": {
-    "gsap": "^3.15.1",
-    "lenis": "^1.3.32",
     "motion": "^15.0.3",
     "three": "^0.134.0",
     "vanta": "^0.5.24"

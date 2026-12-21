@@ -165,4 +165,4 @@ in the page methodology and covered by regression tests. The names follow the
 
 In Game Review, open the sample game and hover over the evaluation graph to preview a move. Select a position to jump to it. Motion animates the curve and coach feedback, with a reduced-motion option inherited from the browser.
 
-The opening scene uses GSAP ScrollTrigger and Lenis for wheel input over the cover. Touch gestures and downstream tools keep native scrolling. Reduced motion skips the entrance effects. Rebuild the checked-in browser bundles from the repository root with `npm ci && npm run build:effects`. Source files live in `effects/`. [Library notices](static/frontend-notices.txt)
+The opening scene uses finite Web Animations and native scrolling with no continuous JavaScript render loop. Reduced motion skips the entrance effects. Rebuild the checked-in browser bundles from the repository root with `npm ci && npm run build:effects`. Source files live in `effects/`. [Library notices](static/frontend-notices.txt)
