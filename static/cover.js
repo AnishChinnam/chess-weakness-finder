@@ -15,6 +15,16 @@
     .frame,.art,.beam,.front,.photo{position:absolute;inset:0;pointer-events:none}
     .frame{overflow:hidden}
     .title{position:absolute;inset:10% 0 auto;text-align:center;letter-spacing:-.052em;font-family:CoverDisplay,Georgia,serif;font-weight:400;line-height:.98;white-space:nowrap;margin:0}
+
+    .actions{display:flex;align-items:center;gap:clamp(14px,2vw,36px)}
+    .shortcut{font:500 15px/1.25 system-ui,sans-serif;color:inherit;white-space:nowrap;text-decoration:none;position:relative;padding:12px 0}
+    .shortcut:after{content:'';position:absolute;bottom:6px;left:0;right:0;height:1px;background:currentColor;transform-origin:left;transform:scaleX(.28)}
+    .shortcut:hover:after,.shortcut:focus-visible:after{transform:scaleX(1)}
+    .foot button{box-shadow:0 4px 20px #040e1814}
+    @media(prefers-reduced-motion:no-preference){.shortcut:after{transition:transform .32s ease}.foot button{transition:transform .3s}.foot button:hover{transform:translateY(-3px)}}
+    @media(max-width:820px){.foot{flex-direction:column;gap:14px}.foot p{text-align:center}}
+    @media(max-width:450px){.shortcut{font-size:13px}.foot button{gap:9px;padding:13px 15px;font-size:14px}.actions{gap:16px}}
+    @media(max-width:359px){.actions{gap:10px}.foot button{font-size:13px;padding:10px 11px}.shortcut{font-size:12px}}
     .beam{background:linear-gradient(108deg,transparent 26%,#fff3da0a 40%,#fff9df52 50%,#fff8e00a 58%,transparent 72%);mix-blend-mode:screen;transform:translateX(-120%);z-index:3}
     .foot{position:absolute;inset:auto 5% max(5%,env(safe-area-inset-bottom)) 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;z-index:4}
     .foot p{margin:0;text-align:left;font:450 clamp(16px,1.45vw,23px)/1.35 system-ui,sans-serif;max-width:32ch;text-wrap:balance}
@@ -47,7 +57,7 @@
     @media(max-width:750px){.title{font-size:min(36vw,21svh);top:15%}.title span{position:absolute;bottom:106%;width:100%;margin:0;text-align:center;font-size:min(6.5vw,4svh)}.photo,.front{width:140svh;top:calc(15% + min(27vw,16svh))}}
     
    </style><section aria-label="Chess Weakness Finder"><div class="frame"><div class="photo"></div><div class="title">Chess<span>Weakness Finder</span></div><div class="front"></div></div>
-   <div class="beam"></div><div class="foot"><p>Find the turning points in your games and practice the moves you missed.</p><button type="button">Analyze games <span aria-hidden="true">↓</span></button></div></section>`;
+   <div class="beam"></div><div class="foot"><p>Find the turning points in your games and practice the moves you missed.</p><div class="actions"><button type="button">Analyze games <span aria-hidden="true">↓</span></button><a class="shortcut" href="./review.html">Game review ↗</a></div></div></section>`;
    const button=root.querySelector('button');
    const go=()=>{
     const target=document.querySelector(this.getAttribute('target')||'.wrap');
@@ -57,6 +67,9 @@
     target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});
    };
    button.onclick=go;
+   import(new URL("entrance.js",base).href).then(({mount})=>{
+     if(this.isConnected)this.release=mount(this);
+   }).catch(()=>{ /* The static cover and native jump remain usable offline. */ });
    this.addEventListener('pointerenter',()=>{
      const beam=root.querySelector('.beam');
      const anim=beam.getAnimations()[0];
@@ -64,5 +77,6 @@
    });
    
   }
+  disconnectedCallback(){this.release?.()}
  });
 })();

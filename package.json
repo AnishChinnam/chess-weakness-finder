@@ -5,6 +5,14 @@
   "scripts": {
     "build": "node scripts/build-static.mjs",
     "test": "node --test tests/*.test.js",
-    "start": "python3 -m http.server 8000 --directory static"
+    "start": "python3 -m http.server 8000 --directory static",
+    "build:effects": "esbuild effects/entrance.js effects/coach-motion.js --bundle --minify --format=esm --target=es2022 --legal-comments=inline --outdir=static"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "motion": "^15.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

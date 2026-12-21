@@ -13,7 +13,7 @@ addEventListener('storage',syncSurface);
 // Register from every entry point, including About and Privacy. A history
 // restore from the same release must preserve the active game and form state.
 if ('serviceWorker' in navigator) {
-  const release = 20;
+  const release = 21;
   const workers = navigator.serviceWorker;
   workers.register('./sw.js', {updateViaCache:'none'}).catch(()=>{});
   let reloading = false;
