@@ -1,3 +1,4 @@
+import {drawCurve,feedbackIn} from './coach-motion.js';
 import {playerSide,keyMoments} from './highlights.js?v=15';
 import { Chess } from './vendor/chess.js';
 import { Engine } from './engine.js?v=20261022-overlay1';
@@ -72,10 +73,42 @@ function setEval(position){
   $('position-eval').title='Evaluation for '+(black?'Black':'White');
   $('eval-white').style.height=chances(position.whiteCp)+'%';
 }
+let graphed;
 function graph(){
-  const w=460,h=110,pad=7,n=report.positions.length-1;
-  const points=report.positions.map((p,i)=>`${pad+(w-2*pad)*i/n},${pad+(h-2*pad)*(1-chances(p.whiteCp)/100)}`).join(' ');
-  $('eval-graph').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Game evaluation graph"><rect width="${w}" height="${h}" fill="var(--sheet)" rx="5"/><line x1="0" y1="55" x2="460" y2="55" stroke="var(--rule)" stroke-dasharray="3 4"/><polyline points="${points}" fill="none" stroke="var(--accent)" stroke-width="2"/><line x1="${pad+(w-2*pad)*cursor/n}" x2="${pad+(w-2*pad)*cursor/n}" y1="0" y2="110" stroke="var(--ink)"/></svg>`;
+  const box=$('eval-graph'),n=report.positions.length-1;
+  const x=i=>7+446*i/n;
+  const y=i=>7+96*(1-chances(report.positions[i].whiteCp)/100);
+  if(graphed!==report){
+    graphed=report;
+    const points=report.positions.map((_,i)=>x(i)+','+y(i)).join(' ');
+    box.innerHTML=`<svg viewBox="0 0 460 110" role="img" aria-label="White evaluation by position. Use the move slider for keyboard navigation.">
+      <defs><linearGradient id="advantage-ink" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".34"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/></linearGradient></defs>
+      <rect width="460" height="110" fill="var(--sheet)" rx="5"/>
+      <polygon class="advantage" points="7,110 ${points} 453,110" fill="url(#advantage-ink)"/>
+      <line x1="0" y1="55" x2="460" y2="55" stroke="var(--rule)" stroke-dasharray="3 4"/>
+      <polyline points="${points}" fill="none" stroke-linejoin="round" stroke="var(--accent)" stroke-width="2.5"/>
+      <line class="playhead" y1="0" y2="110" stroke="var(--ink)"/>
+      <circle class="position-dot" r="5" fill="var(--accent)" stroke="var(--sheet)" stroke-width="2"/>
+      <line class="probe" y1="0" y2="110" stroke="var(--dim)" stroke-dasharray="3 3" opacity="0"/>
+    </svg><span class="move-tip" hidden></span>`;
+    const index=e=>{
+      const r=box.querySelector('svg').getBoundingClientRect();
+      return Math.round(n*Math.min(1,Math.max(0,((e.clientX-r.left)*460/r.width-7)/446)));
+    };
+    const tip=box.querySelector('.move-tip'),probe=box.querySelector('.probe');
+    box.onpointermove=e=>{
+      const i=index(e),m=report.moves[i-1];
+      tip.textContent=(m?m.number+(m.color==='w'?'. ':'… ')+m.san:'Start')+' · '+evaluationText(report.positions[i]);
+      tip.style.left=Math.min(75,Math.max(25,x(i)*100/460))+'%';tip.hidden=false;
+      probe.setAttribute('x1',x(i));probe.setAttribute('x2',x(i));probe.setAttribute('opacity','1');
+    };
+    box.onpointerleave=()=>{tip.hidden=true;probe.setAttribute('opacity','0')};
+    box.onclick=e=>showPosition(index(e));
+    drawCurve(box.querySelector('svg'));
+  }
+  const line=box.querySelector('.playhead'),dot=box.querySelector('.position-dot');
+  line.setAttribute('x1',x(cursor));line.setAttribute('x2',x(cursor));
+  dot.setAttribute('cx',x(cursor));dot.setAttribute('cy',y(cursor));
 }
 function animatePosition(from,to){
   if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -100,11 +133,7 @@ function animatePosition(from,to){
   const badge=board.querySelector('[data-move-badge]');
   badge?.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:180,delay:duration-55,fill:'backwards',easing});
   if(jump)board.animate([{opacity:.68},{opacity:1}],{duration:160,easing});
-  for(const id of ['move-feedback','move-class']){
-    const node=$(id);
-    node.getAnimations().forEach(a=>a.cancel());
-    node.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:180,easing});
-  }
+  feedbackIn([$('move-feedback'),$('move-class')]);
 }
 function showPosition(index){
   const previous=cursor,skipMotion=beforeMode||!!variation;
@@ -174,7 +203,6 @@ $('flip-board').onclick=()=>{whiteBottom=!whiteBottom;drawBoard();};
 $('move-slider').oninput=e=>showPosition(Number(e.target.value));
 $('move-list').onclick=e=>{const button=e.target.closest('[data-ply]');if(button){selectTab('review');showPosition(Number(button.dataset.ply));}};
 $('next-mistake').onclick=()=>{const candidates=report.moves.map((m,i)=>m.loss>=5&&(!side||m.color===side)?i+1:null).filter(Boolean);const next=candidates.find(i=>i>cursor)??candidates[0];if(next!==undefined)showPosition(next);else $('move-feedback').textContent='No inaccuracies, mistakes or blunders found for the selected side.';};
-$('eval-graph').onclick=e=>{const bounds=$('eval-graph').getBoundingClientRect();showPosition(Math.round(Math.max(0,Math.min(1,(e.clientX-bounds.left)/bounds.width))*report.moves.length));};
 document.addEventListener('keydown',e=>{if(!report||$('review-output').hidden||['INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPosition(cursor+(e.key==='ArrowRight'?1:-1));}});
 function playMove(san){
   stopVariation();if(!variation)variation=new Chess(shownBoard().fen());selectTab('analysis');
