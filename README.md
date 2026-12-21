@@ -160,3 +160,9 @@ Great requires the best move with multiple legal choices and a same-depth second
 line at depth 8+ that loses 10 winning-chance points. Classifications are documented
 in the page methodology and covered by regression tests. The names follow the
 [public Chess.com definitions](https://support.chess.com/en/articles/8572705-how-are-moves-classified-what-is-a-blunder-or-brilliant-etc); its rating-sensitive model is not claimed.
+
+## Interactive interface
+
+In Game Review, open the sample game and hover over the evaluation graph to preview a move. Select a position to jump to it. Motion animates the curve and coach feedback, with a reduced-motion option inherited from the browser.
+
+The opening scene uses GSAP ScrollTrigger with native scrolling. Rebuild the checked-in browser bundles from the repository root with `npm ci && npm run build:effects`. Source files live in `effects/`. [Library notices](static/frontend-notices.txt)

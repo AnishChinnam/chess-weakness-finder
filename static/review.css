@@ -146,3 +146,6 @@
 #review-board [data-move-badge]{transform-box:fill-box;transform-origin:center}
 .review .label-good{color:var(--ok)}
 @media(prefers-reduced-motion:no-preference){.review .replay-controls button:active,#continue:active{transform:scale(.97)}.review .replay-controls button,#continue{transition:transform .12s,background-color .15s}}
+#eval-graph{position:relative}
+#eval-graph .move-tip{position:absolute;top:-14px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font:600 13px/1.4 system-ui;padding:5px 10px;white-space:nowrap;border-radius:5px;pointer-events:none}
+#eval-graph svg{cursor:crosshair;display:block}

@@ -20,3 +20,5 @@ SoccerScores.dSYM/
 tmp/
 output/
 dist/
+
+/node_modules/
