@@ -1,4 +1,4 @@
-const RELEASE = 21;
+const RELEASE = 22;
 const CACHE = 'cwf-shell-v' + RELEASE;
 const ASSETS = [
   './entrance.js','./coach-motion.js','./cover.js','./display.ttf','./','./index.html','./review.html','./about.html','./privacy.html',
