@@ -56,8 +56,48 @@
     .front{clip-path:polygon(45.4% 1%,48% 5%,52% 3%,55% 2%,61% 8%,63% 13%,66% 21%,68% 30%,67% 45%,65% 56%,61% 63%,61% 71%,65% 80%,66% 100%,37% 100%,38% 80%,41% 70%,41% 59%,49% 37%,46% 35%,42% 39%,41% 44%,37% 43%,36% 36%,42% 18%,42% 13%,44% 10%,43.7% 3%,45.4% 7%)}
     @media(max-width:750px){.title{font-size:min(36vw,21svh);top:15%}.title span{position:absolute;bottom:106%;width:100%;margin:0;text-align:center;font-size:min(6.5vw,4svh)}.photo,.front{width:140svh;top:calc(15% + min(27vw,16svh))}}
     
-   </style><section aria-label="Chess Weakness Finder"><div class="frame"><div class="photo"></div><div class="title">Chess<span>Weakness Finder</span></div><div class="front"></div></div>
-   <div class="beam"></div><div class="foot"><p>Find the turning points in your games and practice the moves you missed.</p><div class="actions"><button type="button">Analyze games <span aria-hidden="true">↓</span></button><a class="shortcut" href="./review.html">Game review ↗</a></div></div></section>`;
+
+    .mast,.facts{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;z-index:5;font:500 clamp(13px,1.05vw,17px)/1.2 system-ui,sans-serif;letter-spacing:-.018em}
+    .mast{top:max(1.6%,env(safe-area-inset-top))}
+    .mast span,.mast a{display:inline-flex;align-items:center;gap:10px}
+    .mast a{color:inherit;text-decoration:none;min-height:42px}
+    .mast svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+    .mast a svg{width:17px;height:17px}
+    .facts{bottom:max(3%,env(safe-area-inset-bottom));padding-top:clamp(12px,2svh,24px);border-top:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+    .facts span{display:inline-flex;gap:10px;align-items:center}
+    .facts svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+    .foot{bottom:12%;gap:20px}
+    .foot p{font:500 clamp(22px,2.5vw,50px)/1.09 system-ui,sans-serif;letter-spacing:-.045em;max-width:26ch;text-wrap:balance}
+    .foot button{border-radius:9px;position:relative;overflow:hidden;padding:17px 23px}
+    .foot button:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff7,transparent 75%);transform:translateX(-110%)}
+    .foot .shortcut{font-size:15px}
+    :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:5px}
+    section:after{content:"";position:absolute;inset:49% 0 0;background:linear-gradient(transparent,#100d1e 84%);pointer-events:none}
+    @media(prefers-reduced-motion:no-preference){
+      .mast{animation:rise .65s ease-out backwards}
+      .facts span{animation:rise .7s .38s cubic-bezier(.2,.75,.2,1) backwards}
+      .facts span:nth-child(2){animation-delay:.48s}
+      .facts span:nth-child(3){animation-delay:.58s}
+      .foot button:hover:before,.foot button:focus-visible:before{transform:translateX(110%);transition:transform .62s}
+      .mast a svg{transition:transform .2s}
+      .mast a:hover svg{transform:translate(2px,-2px)}
+    }
+    @media(max-width:820px){
+      .mast{top:max(6px,env(safe-area-inset-top));font-size:13px}
+      .mast svg{width:21px}
+      .foot{bottom:13%;gap:15px}
+      .foot p{font-size:clamp(20px,5.6vw,27px);max-width:27ch}
+      .facts{font-size:clamp(11px,3.1vw,14px);gap:10px;text-align:center;align-items:start}
+      .facts span{flex:1;flex-direction:column;gap:5px;text-wrap:balance}
+      .facts svg{width:16px;height:16px}
+      .foot button{padding:14px 15px;font-size:14px}
+      .foot .shortcut{font-size:13px}
+    }
+    @media(max-height:700px) and (max-width:820px){.facts svg{display:none}.facts{padding-top:9px}.foot p{font-size:18px}.foot{gap:10px}}
+    @media(max-height:570px){.facts{display:none}.foot{bottom:5%}.mast{top:0}.foot p{font-size:18px}}
+    @media(max-width:360px){.foot button{padding:13px 10px;font-size:13px}.actions{gap:10px}}
+@media(min-width:751px){.title{top:3%}.title span{font-size:clamp(21px,3vw,54px);margin-left:5%}}</style><section aria-label="Chess Weakness Finder"><div class="frame"><div class="photo"></div><div class="title" role="heading" aria-level="1">Chess<span>Weakness Finder</span></div><div class="front"></div></div>
+   <div class="mast"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21h16M6 18c0-5 6-5 6-10l-6 5-3-3 6-7 5 1 3-2v4q5 5 1 12H6Z"/></svg>Chess training</span><a href="https://github.com/AnishChinnam/chess-weakness-finder" target="_blank" rel="noopener">Source code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="beam"></div><div class="foot"><p>Replay your turning points. Train the moves you missed.</p><div class="actions"><button type="button">Analyze games <span aria-hidden="true">↓</span></button><a class="shortcut" href="./review.html">Game review ↗</a></div></div><div class="facts"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21h14M7 18l2-7-4-2V3h3v3h3V3h2v3h3V3h3v6l-4 2 2 7H7Z"/></svg>Stockfish analysis</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16m6-16v16M3 9h18M3 15h18"/></svg>300 games studied</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM3 10h18M7 3v5m10-5v5M8 15l3 3 5-5"/></svg>7-day drills</span></div></section>`;
    const button=root.querySelector('button');
    const go=()=>{
     const target=document.querySelector(this.getAttribute('target')||'.wrap');
