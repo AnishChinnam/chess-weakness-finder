@@ -149,3 +149,8 @@
 #eval-graph{position:relative}
 #eval-graph .move-tip{position:absolute;top:-14px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font:600 13px/1.4 system-ui;padding:5px 10px;white-space:nowrap;border-radius:5px;pointer-events:none}
 #eval-graph svg{cursor:crosshair;display:block}
+:is(#training,#saved-practice) summary{cursor:pointer;font-weight:650}
+:is(#training,#saved-practice) .board{max-width:340px;margin:12px auto}
+:is(#training,#saved-practice) form{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-block:12px}
+:is(#training,#saved-practice) input{display:block;width:100%;font:inherit;padding:10px}
+:is(#training,#saved-practice) p{line-height:1.5}

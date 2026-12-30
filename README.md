@@ -1,5 +1,12 @@
 # Chess Weakness Finder
 
+[Watch the short walkthrough](docs/walkthrough.mp4)
+
+```mermaid
+flowchart LR
+    PGN --> Stockfish --> Positions --> Practice --> Recall
+```
+
 [Next-theme forecasting · 300-game comparison](docs/forecast.md)
 
 [Practice and mobile testing](docs/practice.md) · [Watch the demo](docs/demo.gif)
@@ -166,3 +173,11 @@ in the page methodology and covered by regression tests. The names follow the
 In Game Review, open the sample game and hover over the evaluation graph to preview a move. Select a position to jump to it. Motion animates the curve and coach feedback, with a reduced-motion option inherited from the browser.
 
 The opening scene uses finite Web Animations and native scrolling with no continuous JavaScript render loop. Reduced motion skips the entrance effects. Rebuild the checked-in browser bundles from the repository root with `npm ci && npm run build:effects`. Source files live in `effects/`. [Library notices](static/frontend-notices.txt)
+
+### Offline practice
+
+Open Game review, analyze the sample or a game and expand Practice your mistakes. Choosing a side filters exercises to your moves. Try a legal move or reveal Stockfish’s first choice. This is a match against one search depth, not a verdict on every alternative.
+
+A smoothed estimate of past misses for each piece weights the loss in winning chances. Misses return after ten minutes and matches advance through 1, 3, 7, 14 and 30 days. The practice panel compares weekly first-choice matches. Up to 100 positions and 500 attempts stay in local browser storage. Use Clear practice history to erase them.
+
+The mobile app is an installable PWA. Allow the service worker to finish caching the engine before going offline. Offline practice uses saved positions or pasted games. Fetching online game history requires connectivity.
