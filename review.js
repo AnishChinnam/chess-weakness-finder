@@ -1,3 +1,4 @@
+import {mountTraining} from './training.js';
 import {drawCurve,feedbackIn} from './coach-motion.js';
 import {playerSide,keyMoments} from './highlights.js?v=15';
 import { Chess } from './vendor/chess.js';
@@ -37,6 +38,12 @@ function buildTour(){
 $('tour-mode').onchange=updateTour;
 
 try{appearance=loadAppearance(window.localStorage);}catch{appearance={...DEFAULT_APPEARANCE};}
+try{
+ if(JSON.parse(localStorage.getItem("chess-recall-v1"))?.deck?.length){
+   $('saved-practice').hidden=false;
+   mountTraining($('saved-practice'),[],null,appearance)
+ }
+}catch{}
 function selectTab(name){for(const key of ['overview','review','analysis']){$('pane-'+key).hidden=key!==name;$('tab-'+key).setAttribute('aria-selected',String(key===name));}}
 const error=message=>{$('review-error').textContent=message;$('review-error').hidden=!message;};
 function stopVariation(){variationRequest++;variationController?.abort();variationController=null;variationEngine?.quit();variationEngine=null;$('evaluate-variation').disabled=false;}
@@ -165,6 +172,7 @@ function render(){
   // A FEN can begin with Black to move; keep the first cell blank in that case.
   $('move-list').innerHTML=(report.moves[0].color==='b'?'<span></span>':'')+report.moves.map((m,i)=>`<button type="button" data-ply="${i+1}" aria-label="Move ${m.number} ${m.color==='w'?'White':'Black'} ${esc(m.san)}, ${m.label}"><span>${m.number}${m.color==='w'?'.':'…'} ${esc(m.san)}</span><small class="label-${m.label.toLowerCase()}">${m.label}</small></button>`).join('');
   $('move-slider').max=report.moves.length;$('review-output').hidden=false;document.body.classList.add('reviewing');selectTab('overview');showPosition(0);
+  mountTraining($('training'),report.moves,side,appearance);
   $('review-output').focus({preventScroll:true});
   $('review-output').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
