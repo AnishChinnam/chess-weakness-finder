@@ -1,5 +1,7 @@
 # Chess Weakness Finder
 
+[![CI](https://github.com/AnishChinnam/chess-weakness-finder/actions/workflows/verify.yml/badge.svg)](https://github.com/AnishChinnam/chess-weakness-finder/actions/workflows/verify.yml)
+
 [Watch the short walkthrough](docs/walkthrough.mp4)
 
 ```mermaid
