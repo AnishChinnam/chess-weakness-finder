@@ -117,6 +117,7 @@ function graph(){
   line.setAttribute('x1',x(cursor));line.setAttribute('x2',x(cursor));
   dot.setAttribute('cx',x(cursor));dot.setAttribute('cy',y(cursor));
 }
+let feedbackSlide;
 function animatePosition(from,to){
   if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const board=$('review-board'),back=from>to,move=report.moves[back?to:to-1];
@@ -140,7 +141,12 @@ function animatePosition(from,to){
   const badge=board.querySelector('[data-move-badge]');
   badge?.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:180,delay:duration-55,fill:'backwards',easing});
   if(jump)board.animate([{opacity:.68},{opacity:1}],{duration:160,easing});
-  feedbackIn([$('move-feedback'),$('move-class')]);
+  const feedback = $('move-feedback');
+  const dir = (back ? -1 : 1) * (getComputedStyle(feedback).direction === 'rtl' ? -1 : 1);
+  const start = feedbackSlide?.playState === 'running' ? getComputedStyle(feedback).translate : dir*12+'px';
+  feedbackSlide?.cancel();
+  feedbackSlide = feedback.animate([{translate:start}, {translate:'0px'}], {duration:180,easing});
+  feedbackIn([$('move-class')]);
 }
 function showPosition(index){
   const previous=cursor,skipMotion=beforeMode||!!variation;

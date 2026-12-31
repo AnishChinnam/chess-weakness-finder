@@ -3,7 +3,7 @@ import {BOARD_THEMES,loadAppearance,DEFAULT_APPEARANCE} from "./appearance.js?v=
 import { Chess } from "./vendor/chess.js";
 import { Engine } from "./engine.js?v=20261022d";
 import { CONFIG } from "./config.js";
-import { renderTrainingPlan, renderCommerce, printablePlan, readHistory, saveHistory, clearHistory, safeUrl } from "./product.js";
+import { renderTrainingPlan, renderCommerce, printablePlan, readHistory, saveHistory, restoreHistory, clearHistory, safeUrl } from "./product.js";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -841,7 +841,7 @@ if (typeof document !== "undefined" && document.getElementById("form")) {
     bindReport(); show('results'); window.scrollTo(0,0);
     history.replaceState(null,'',location.pathname+'?demo=1');
   });
-  $("clear-history").addEventListener('click',()=>{clearHistory(window.localStorage);renderRecent();});
+  bindHistoryUndo();
   renderRecent();
   $("home-commerce").innerHTML=renderCommerce(CONFIG);
   let installPrompt;
@@ -857,6 +857,43 @@ if (typeof document !== "undefined" && document.getElementById("form")) {
     $("time_control").value = shared.timeControl; $("num_games").value = String(shared.numGames);
     run(shared);
   }
+}
+
+function bindHistoryUndo() {
+  const action = $('clear-history'), list = $('recent-list');
+  const label = action.textContent;
+  let pending, timer, deadline, animation;
+  function finish() {
+    clearTimeout(timer);
+    pending = null;
+    action.textContent = label;
+    list.inert = false;
+    animation?.cancel();
+    renderRecent();
+  }
+  action.addEventListener('click', () => {
+    if (pending) {
+      if (Date.now() >= deadline) return finish();
+      if (!restoreHistory(localStorage, pending)) return;
+      const height = list.getBoundingClientRect().height;
+      finish();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        animation = list.animate([{height:height+'px',overflow:'hidden'}, {height:list.scrollHeight+'px',overflow:'hidden'}], {duration:180,easing:'ease-out'});
+      }
+      return;
+    }
+    const items = readHistory(localStorage);
+    if (!items.length || !clearHistory(localStorage)) return;
+    pending = items;
+    action.textContent = 'Undo';
+    deadline = Date.now()+6000;
+    timer = setTimeout(finish,6000);
+    list.inert = true;
+    const height = list.getBoundingClientRect().height;
+    animation?.cancel();
+    animation = list.animate([{height:height+'px',opacity:1,overflow:'hidden'}, {height:'0px',opacity:0,overflow:'hidden'}],
+      {duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:180,fill:'forwards',easing:'ease-out'});
+  });
 }
 
 function renderRecent() {

@@ -49,4 +49,9 @@ export function saveHistory(storage, params, report, now=Date.now()) {
   const list=[entry,...readHistory(storage)].slice(0,5);
   try { storage.setItem(HISTORY_KEY,JSON.stringify(list)); return true; } catch { return false; }
 }
+export function restoreHistory(storage, removed) {
+  const merged = [...readHistory(storage), ...removed].slice(0, 5);
+  try { storage.setItem(HISTORY_KEY, JSON.stringify(merged)); return true; }
+  catch { return false; }
+}
 export function clearHistory(storage) { try {storage.removeItem(HISTORY_KEY);return true;}catch{return false;} }
