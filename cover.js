@@ -96,7 +96,11 @@
     @media(max-height:700px) and (max-width:820px){.facts svg{display:none}.facts{padding-top:9px}.foot p{font-size:18px}.foot{gap:10px}}
     @media(max-height:570px){.facts{display:none}.foot{bottom:5%}.mast{top:0}.foot p{font-size:18px}}
     @media(max-width:360px){.foot button{padding:13px 10px;font-size:13px}.actions{gap:10px}}
-@media(min-width:751px){.title{top:3%}.title span{font-size:clamp(21px,3vw,54px);margin-left:5%}}</style><section aria-label="Chess Weakness Finder"><div class="frame"><div class="photo"></div><div class="title" role="heading" aria-level="1">Chess<span>Weakness Finder</span></div><div class="front"></div></div>
+@media(min-width:751px){.title{top:3%}.title span{font-size:clamp(21px,3vw,54px);margin-left:5%}}@media(prefers-reduced-motion:no-preference){
+    .actions button{transition:translate 140ms ease-out,scale 160ms ease-out,background-color 160ms}
+    .actions button:active{scale:.97;transition-duration:100ms}
+   }
+   </style><section aria-label="Chess Weakness Finder"><div class="frame"><div class="photo"></div><div class="title" role="heading" aria-level="1">Chess<span>Weakness Finder</span></div><div class="front"></div></div>
    <div class="mast"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21h16M6 18c0-5 6-5 6-10l-6 5-3-3 6-7 5 1 3-2v4q5 5 1 12H6Z"/></svg>Chess training</span><a href="https://github.com/AnishChinnam/chess-weakness-finder" target="_blank" rel="noopener">Source code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="beam"></div><div class="foot"><p>Replay your turning points. Train the moves you missed.</p><div class="actions"><button type="button">Analyze games <span aria-hidden="true">↓</span></button><a class="shortcut" href="./review.html">Game review ↗</a></div></div><div class="facts"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21h14M7 18l2-7-4-2V3h3v3h3V3h2v3h3V3h3v6l-4 2 2 7H7Z"/></svg>Stockfish analysis</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16m6-16v16M3 9h18M3 15h18"/></svg>300 games studied</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM3 10h18M7 3v5m10-5v5M8 15l3 3 5-5"/></svg>7-day drills</span></div></section>`;
    const button=root.querySelector('button');
    const go=()=>{
