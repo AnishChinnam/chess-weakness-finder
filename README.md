@@ -35,6 +35,12 @@ Progress --> BrowserStorage
 
 Use **Review sample game** to analyze a short checkmate with Stockfish. Switch between guided feedback, calculation practice and quick tips, then explore your own legal moves. The board and analysis run in your browser.
 
+## Browser checks and prediction limits
+
+A single mobile Lighthouse 12.8.2 run on the [public landing page](https://anishchinnam.github.io/chess-weakness-finder/) scored **91 performance and 96 accessibility** out of 100. Recheck with `npx lighthouse@12.8.2 https://anishchinnam.github.io/chess-weakness-finder/ --only-categories=performance,accessibility`. The audit excludes engine analysis and cannot establish full accessibility.
+
+In the [300-game walk-forward test](docs/forecast.md), the sequence model got 34/94 next themes right versus 36/94 for historical frequency. Keeping only the largest drop discards smaller recurring mistakes. Games without qualifying mistakes are excluded, so this cannot predict when a player will blunder or show that practice caused improvement.
+
 ## Features
 
 The app now includes a responsive landing page, an explicitly labeled sample report (`?demo=1`), personalized seven-day practice plans, local recent-analysis summaries, and an installable web-app shell. Stockfish uses WebAssembly where supported, with the original JavaScript engine as a fallback. A buffered first UCI command was fixed by terminating commands with newlines.
