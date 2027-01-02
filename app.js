@@ -216,7 +216,17 @@ function sanFromUci(fen, uci) {
 // ---------------------------------------------------------------------------
 // Board rendering (self-contained SVG)
 // ---------------------------------------------------------------------------
-const GLYPH = { p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚", P: "♙", N: "♘", B: "♗", R: "♖", Q: "♕", K: "♔" };
+// Solid glyphs for both sides (colour comes from fill), so white pieces stay legible on light squares.
+// U+FE0E asks for text presentation, so the pawn never renders as a colour emoji.
+const GLYPH = { p: "♟\uFE0E", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
+// Lucide-style line icons (16px, 1.5 stroke) used in report controls.
+const ICON_PATHS = {
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  download: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+};
+const icon = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON_PATHS[name] + "</svg>";
 
 function squareXY(file, rank, whiteBottom, sq) {
   let col, row;
@@ -259,8 +269,8 @@ function renderBoardSvg(fen, whiteBottom, arrows) {
       const p = squareXY(f, rank, whiteBottom, sq);
       const isWhite = ch === ch.toUpperCase();
       cells += '<text x="' + (p.x + sq / 2) + '" y="' + (p.y + sq * 0.72) +
-        '" font-size="' + (sq * 0.82) + '" text-anchor="middle" fill="' + (isWhite ? "#f8f8f8" : "#111") +
-        '" stroke="' + (isWhite ? "#333" : "#000") + '" stroke-width="0.6" style="paint-order:stroke">' + GLYPH[ch] + "</text>";
+        '" font-size="' + (sq * 0.82) + '" text-anchor="middle" fill="' + (isWhite ? "#fbfbf8" : "#111") +
+        '" stroke="' + (isWhite ? "#1d2633" : "#000") + '" stroke-width="' + (isWhite ? 1.4 : 0.6) + '" stroke-linejoin="round" style="paint-order:stroke">' + GLYPH[ch.toLowerCase()] + "</text>";
       f++;
     }
   }
@@ -508,7 +518,7 @@ function barRows(entries, max, badClass, unit) {
     const pct = max ? (count / max) * 100 : 0;
     return '<div class="rowline"><div class="lbl wide">' + esc(label) + '</div>' +
       '<div class="bar-track"><div class="bar-fill ' + badClass + '" style="width:' + pct + '%"></div></div>' +
-      '<div class="count">' + count + " " + unit + "</div></div>";
+      '<div class="count">' + count + " " + (count === 1 ? { mistakes: "mistake", losses: "loss" }[unit] || unit : unit) + "</div></div>";
   }).join("");
 }
 
@@ -536,8 +546,8 @@ function renderReport(r) {
           '<div class="weak-tip">' + esc(w.tip) + "</div>" + link + "</div>";
       }).join("") +
       (r.time_trouble && r.time_trouble.count > 0
-        ? '<div class="weak-time">⏱ ' + r.time_trouble.pct + "% of your mistakes (" + r.time_trouble.count +
-          ") had a recorded clock under 60s after the move — play the opening faster to save time for the moments that decide the game.</div>"
+        ? '<div class="weak-time">' + icon("clock") + "<span>" + r.time_trouble.pct + "% of your mistakes (" + r.time_trouble.count +
+          ") had a recorded clock under 60s after the move — play the opening faster to save time for the moments that decide the game.</span></div>"
         : "") +
       "</div>";
   }
@@ -564,14 +574,14 @@ function renderReport(r) {
     ? r.phase_breakdown.map((p) => {
         const pct = maxPhase ? (p.count / maxPhase) * 100 : 0;
         const tt = (r.has_clock && p.time_trouble > 0)
-          ? '<div class="tt-sub">⏱ ' + p.time_trouble + " of " + p.count + " had a recorded clock under 60s after the move</div>"
+          ? '<div class="tt-sub">' + icon("clock") + "<span>" + p.time_trouble + " of " + p.count + " had a recorded clock under 60s after the move</span></div>"
           : "";
         return '<div class="phase-row"><div class="rowline">' +
           '<div class="lbl">' + esc(p.phase) + "</div>" +
           '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
-          '<div class="count">' + p.count + " mistakes</div></div>" + tt + "</div>";
+          '<div class="count">' + p.count + " mistake" + (p.count === 1 ? "" : "s") + "</div></div>" + tt + "</div>";
       }).join("")
-    : '<div class="empty">No mistakes flagged — clean games. ♟️</div>';
+    : '<div class="empty">No mistakes flagged — clean games.</div>';
 
   let openingVisualHtml = "";
   if (r.opening_weaknesses && r.opening_weaknesses.length) {
@@ -599,7 +609,7 @@ function renderReport(r) {
 
   const lossRows = r.losing_openings.length
     ? barRows(r.losing_openings, maxLoss, "bad", "losses")
-    : '<div class="empty">No losses in this sample. 🎉</div>';
+    : '<div class="empty">No losses in this sample.</div>';
 
   const top = r.weaknesses[0];
   const newsletterHtml = CONFIG.newsletter.formAction
@@ -614,7 +624,7 @@ function renderReport(r) {
 
   return (
     '<a class="back" id="back">← Analyze another player</a>' +
-    (r.demo ? '<div class="demo-banner" role="status">SAMPLE REPORT · Illustrative data, not a real player’s results. <button type="button" class="back" id="demo-start">Find my weaknesses →</button></div>' : '') +
+    (r.demo ? '<div class="demo-banner" role="status">Sample report · Illustrative data, not a real player’s results. <button type="button" class="back" id="demo-start">Find my weaknesses →</button></div>' : '') +
     '<div class="rheader"><h1 class="rtitle">Report for <span class="name">' + esc(r.username) + "</span></h1>" +
     '<div class="meta">' + r.games_analyzed + " recent " + r.time_control + " games" +
     '<span class="badge">' + r.site + "</span></div></div>" +
@@ -625,9 +635,9 @@ function renderReport(r) {
     "</div>" +
     '<p class="note methodology">Sample: ' + r.games_analyzed + ' of ' + r.requested_games + ' requested games. Mistakes cut your winning chances by 10+ points on a 100-point scale (blunders 15+); inaccuracies by 5+, the same model Lichess uses. Phases use full move numbers: opening 1–12, middlegame 13–30, endgame 31+. Themes are estimates, not proven causes. Moves starting at −7 or worse are excluded.</p>' +
     '<div class="actions">' +
-    '<button type="button" class="action" id="share-link">🔗 Copy share link</button>' +
-    '<button type="button" class="action" id="share-image">🖼 Save share image</button>' +
-    '<button type="button" class="action" id="download-json">⬇ Download data</button>' +
+    '<button type="button" class="action" id="share-link">' + icon("link") + "<span>Copy share link</span></button>" +
+    '<button type="button" class="action" id="share-image">' + icon("image") + "<span>Save share image</span></button>" +
+    '<button type="button" class="action" id="download-json">' + icon("download") + "<span>Download data</span></button>" +
     "</div>" +
     renderForecast(r.forecast) +
     weaknessHtml +
@@ -735,9 +745,11 @@ function showError(msg) {
   $("back").onclick = goHome;
 }
 function flash(button, text) {
-  const old = button.textContent;
-  button.textContent = text;
-  setTimeout(() => { button.textContent = old; }, 1800);
+  // Swap only the label so the button keeps its icon.
+  const label = button.querySelector("span") || button;
+  const old = label.textContent;
+  label.textContent = text;
+  setTimeout(() => { label.textContent = old; }, 1800);
 }
 function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob);
@@ -757,7 +769,7 @@ function bindReport() {
   };
   $("share-link").onclick = async e => {
     track("Share", { kind: "link" });
-    try { await navigator.clipboard.writeText(link); flash(e.target, "✓ Link copied"); }
+    try { await navigator.clipboard.writeText(link); flash($("share-link"), "Link copied"); }
     catch (err) { window.prompt("Copy this link:", link); }
   };
   $("share-image").onclick = async e => {
@@ -770,7 +782,7 @@ function bindReport() {
       catch (err) { if (err.name === "AbortError") return; }
     }
     saveBlob(blob, file.name);
-    flash(e.target, "✓ Image saved");
+    flash($("share-image"), "Image saved");
   };
   $("download-json").onclick = () => {
     saveBlob(new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" }), slug + "-chess-weaknesses.json");

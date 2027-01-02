@@ -127,3 +127,5 @@ body.book.index #home #demo{color:white;font-size:15px}
 body:has(#home.hidden) project-cover{display:none}
 body.book.index #home :is(h1,h2,h3,.lesson strong,#fork-title,.lesson p){font-family:system-ui,sans-serif!important;letter-spacing:-.032em}
 body.book.index #home h1 em{font-style:normal}
+/* Reserve the cover's height before cover.js defines it, so the page does not jump down. */
+project-cover:not(:defined){display:block;height:100vh;height:100svh;min-height:480px;background:#100d1e}

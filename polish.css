@@ -1,0 +1,91 @@
+/* Editorial polish for the home page and report, layered last so it is easy to revert
+   (remove the polish.css link in index.html). Behaviour lives in JS and is untouched. */
+body.book.index {
+  --display: CoverDisplay, Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* One display voice, shared with the cover title, for every heading on the page. */
+html:root body.book.index #home :is(h1, h2, #fork-title),
+html body.book.index #results :is(h1, h2),
+html body.book.index #progress h1 {
+  font-family: var(--display) !important;
+  font-weight: 400;
+  letter-spacing: -.04em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+html body.book.index #home .hero-copy h1 { font-size: clamp(44px, 4.4vw, 68px); letter-spacing: -.045em; }
+html body.book.index #home .analyzer-card h2 { font-size: clamp(30px, 2.6vw, 40px); }
+html:root body.book.index #home :is(#fork-title, .review-promo h2, .how-section h2, .faq-section h2, .recent-panel h2, .support-panel h2) {
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+/* Display faces need air before the body copy that follows them. */
+html:root body.book.index #home :is(.analyzer-card h2, #fork-title, .review-promo h2, .support-panel h2) { margin-bottom: 16px; }
+html body.book.index #results h1 { font-size: clamp(40px, 4.6vw, 64px); }
+html body.book.index #results h2 { font-size: clamp(28px, 2.6vw, 38px); margin: 56px 0 16px; }
+html body.book.index #results .section-heading h2 { margin: 0; }
+html body.book.index #home h3 { font: 600 19px/1.3 system-ui, sans-serif !important; letter-spacing: -.01em; }
+
+/* Notation is the signature: step numbers, day labels and counts read like a scoresheet. */
+.book.index :is(.feature-grid article > span, .day-label, .weak-rank, .weak-count, .count, .ev, .recent-run) {
+  font-family: var(--mono) !important;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.book.index :is(.count, .ev, .weak-count) { font-size: 13px; }
+.book.index .eyebrow { font-size: 13px !important; font-weight: 600; letter-spacing: 0; }
+
+/* Vertical rhythm: sections breathe, headings never sit on the rules below them. */
+.book.index #home .review-promo { margin-block: clamp(48px, 6vw, 96px) 0; }
+.book.index #home .how-section { padding-top: clamp(56px, 7vw, 104px); }
+.book.index #home .how-section > h2 { margin-bottom: 40px; }
+.book.index #home .feature-grid article { padding-top: 24px; }
+.book.index #home .feature-grid h3 { margin: 16px 0 8px; }
+.book.index #home .faq-section { margin-top: clamp(56px, 7vw, 104px); }
+.book.index #home .faq-section summary { font-size: 17px; padding-block: 4px; }
+.book.index #home .faq-section details p { max-width: 62ch; }
+
+/* Footer: one left-aligned column instead of a centred block over a left-aligned row. */
+body.book.index .site-footer { text-align: left; margin-top: 64px; padding-bottom: 12px; }
+body.book.index footer.crosslinks { border-top: 0; margin-top: 0; padding-top: 0; }
+
+/* Report */
+#results .back { border: 0; background: none; padding: 8px 0; font-weight: 500; }
+#results .back:hover { text-decoration: underline; text-underline-offset: 4px; }
+#results .demo-banner .back { margin-left: 8px; }
+#results .tile { padding: 20px 24px; }
+#results .tile .big { font-size: 36px; font-weight: 500; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+#results .tile .cap { margin-top: 8px; }
+#results .actions { gap: 8px; }
+#results .action { display: inline-flex; align-items: center; gap: 8px; }
+#results .action svg, #results .weak-time svg, #results .tt-sub svg { width: 16px; height: 16px; flex: none; }
+#results :is(.weak-time, .tt-sub) { display: flex; gap: 8px; align-items: flex-start; }
+#results .weak-time svg, #results .tt-sub svg { margin-top: 2px; }
+#results .weak-name { font-weight: 600; }
+#results .plan-day label { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; color: var(--dim); cursor: pointer; }
+#results .plan-day input { accent-color: var(--accent); width: 16px !important; height: 16px; margin: 0; }
+#results .mistake-card { padding: 20px; }
+#results .mistake-card .board { border-radius: 2px; }
+
+/* Softer scroll arrivals: content travels a few pixels and stays fully opaque, so text
+   never sits on the copy below it or reads at low contrast while it arrives. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .book.index :where(.fork, .feature-grid article) { --scene-offset: 0 12px; }
+  @keyframes scene-arrival { from { translate: var(--scene-offset, 0 12px); } }
+  @keyframes into-play { from { transform: translateY(16px); } to { transform: none; } }
+}
+
+@media (max-width: 700px) {
+  html body.book.index #home .hero-copy h1 { font-size: clamp(38px, 10vw, 52px); }
+  html:root body.book.index #home :is(#fork-title, .review-promo h2, .how-section h2, .faq-section h2, .recent-panel h2, .support-panel h2) { font-size: clamp(30px, 8.4vw, 40px); }
+  html body.book.index #results h2 { margin-top: 40px; }
+  html:root body.book.index #home .faq-section h2 { margin-bottom: 24px; }
+  #results .tile { padding: 16px; }
+  #results .tile .big { font-size: 28px; }
+}
