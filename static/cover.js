@@ -100,7 +100,22 @@
     .actions button{transition:translate 140ms ease-out,scale 160ms ease-out,background-color 160ms}
     .actions button:active{scale:.97;transition-duration:100ms}
    }
-   </style><section aria-label="Chess Weakness Finder"><div class="frame"><div class="photo"></div><div class="title" role="heading" aria-level="1">Chess<span>Weakness Finder</span></div><div class="front"></div></div>
+    @media(min-width:900px) and (min-aspect-ratio:6/5){
+      .title{top:15%;left:4%;text-align:left;font-size:min(23vw,34svh)}
+      .title span{margin-left:1%;font:italic 400 min(5.7vw,8svh)/1.05 Georgia,serif;letter-spacing:-.06em}
+      .photo,.front{top:10%;left:72%;width:max(109vw,169svh)}
+      .photo{mask-image:linear-gradient(transparent,#000 18%),linear-gradient(90deg,transparent 8%,#000 44%);mask-composite:intersect}
+      .foot p{max-width:22ch}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .beam{display:none}
+      .frame{animation:brush 1.15s cubic-bezier(.35,.05,.15,1) backwards}
+      @keyframes brush{
+        from{clip-path:polygon(0 0,-30% 0,-10% 10%,-24% 20%,0 29%,-18% 40%,-3% 54%,-25% 63%,-5% 76%,-27% 84%,-4% 95%,-21% 100%,0 100%)}
+        to{clip-path:polygon(0 0,100% 0,120% 10%,106% 20%,130% 29%,112% 40%,127% 54%,105% 63%,125% 76%,103% 84%,126% 95%,109% 100%,0 100%)}
+      }
+    }
+</style><section aria-label="Chess Weakness Finder"><div class="frame"><div class="photo"></div><div class="title" role="heading" aria-level="1">Chess<span>Weakness Finder</span></div><div class="front"></div></div>
    <div class="mast"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21h16M6 18c0-5 6-5 6-10l-6 5-3-3 6-7 5 1 3-2v4q5 5 1 12H6Z"/></svg>Chess training</span><a href="https://github.com/AnishChinnam/chess-weakness-finder" target="_blank" rel="noopener">Source code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="beam"></div><div class="foot"><p>Replay your turning points. Train the moves you missed.</p><div class="actions"><button type="button">Analyze games <span aria-hidden="true">↓</span></button><a class="shortcut" href="./review.html">Game review ↗</a></div></div><div class="facts"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21h14M7 18l2-7-4-2V3h3v3h3V3h2v3h3V3h3v6l-4 2 2 7H7Z"/></svg>Stockfish analysis</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16m6-16v16M3 9h18M3 15h18"/></svg>300 games studied</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM3 10h18M7 3v5m10-5v5M8 15l3 3 5-5"/></svg>7-day drills</span></div></section>`;
    const button=root.querySelector('button');
    const go=()=>{
