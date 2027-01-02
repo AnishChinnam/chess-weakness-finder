@@ -82,3 +82,16 @@ html:has(:focus-visible) { scroll-behavior: auto; }
     }
   }
 }
+
+/* Workspace typography and interaction states */
+body.book.index #home :is(.how-section,.faq-section,.lesson) :is(h2,#fork-title) { font: 500 clamp(34px,4vw,60px)/1.08 Georgia, serif; font-family: Georgia, serif !important; letter-spacing: -.035em; text-wrap: balance; }
+.book.index #home .feature-grid article { background: transparent; box-shadow: none; border: 0; border-top: 2px solid currentColor; border-radius: 0; padding: 22px 0; }
+.book.index #home .feature-grid article h3 { font-size: clamp(20px,1.8vw,28px); line-height: 1.2; letter-spacing: -.025em; }
+.book.index #home .feature-grid article p { line-height: 1.65; max-width: 38ch; }
+.book.index #home .faq-section summary { min-height: 48px; font-size: clamp(17px,1.6vw,22px); line-height: 1.4; cursor: pointer; }
+.book.index #home .faq-section details p { max-width: 66ch; line-height: 1.65; }
+@media (min-width: 980px) {
+  .book.index #home .faq-section { display: grid; grid-template-columns: 35% 1fr; column-gap: 6%; align-items: start; }
+  .book.index #home .faq-section h2 { grid-row: 1 / span 4; margin: 0; }
+  .book.index #home .faq-section details { grid-column: 2; }
+}
