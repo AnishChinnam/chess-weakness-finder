@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/AnishChinnam/chess-weakness-finder/actions/workflows/verify.yml/badge.svg)](https://github.com/AnishChinnam/chess-weakness-finder/actions/workflows/verify.yml)
 
+I integrated Stockfish in a browser worker and built the [move classifier](static/review-core.js) around changes in winning chances from the mover’s perspective. A separate search checks candidate sacrifices. The [weakness model](static/forecast.js) compares recurring themes against a frequency baseline using only earlier games.
+
+[Latest automated test results](https://github.com/AnishChinnam/chess-weakness-finder/actions/workflows/verify.yml) · [Test cases](tests/)
+
 [Watch the short walkthrough](docs/walkthrough.mp4)
 
 ```mermaid
