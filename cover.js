@@ -19,9 +19,9 @@
     .actions{display:flex;align-items:center;gap:clamp(14px,2vw,36px)}
     .shortcut{font:500 15px/1.25 system-ui,sans-serif;color:inherit;white-space:nowrap;text-decoration:none;position:relative;padding:12px 0}
     .shortcut:after{content:'';position:absolute;bottom:6px;left:0;right:0;height:1px;background:currentColor;transform-origin:left;transform:scaleX(.28)}
-    .shortcut:hover:after,.shortcut:focus-visible:after{transform:scaleX(1)}
+    .shortcut:focus-visible:after{transform:scaleX(1)}
     .foot button{box-shadow:0 4px 20px #040e1814}
-    @media(prefers-reduced-motion:no-preference){.shortcut:after{transition:transform .32s ease}.foot button{transition:transform .3s}.foot button:hover{transform:translateY(-3px)}}
+    @media(prefers-reduced-motion:no-preference){.shortcut:after{transition:transform .32s ease}}
     @media(max-width:820px){.foot{flex-direction:column;gap:14px}.foot p{text-align:center}}
     @media(max-width:450px){.shortcut{font-size:13px}.foot button{gap:9px;padding:13px 15px;font-size:14px}.actions{gap:16px}}
     @media(max-width:359px){.actions{gap:10px}.foot button{font-size:13px;padding:10px 11px}.shortcut{font-size:12px}}
@@ -38,7 +38,7 @@
       .title{animation:rise 1.1s cubic-bezier(.19,.82,.26,1) backwards}
       .foot{animation:rise .85s .22s cubic-bezier(.19,.82,.26,1) backwards}
       button span{transition:transform .3s}
-      button:hover span{transform:translateY(4px)}
+
       @keyframes cross{from{transform:translateX(-115%)}to{transform:translateX(115%)}}
       @keyframes rise{from{opacity:0;transform:translateY(30px)}}
       @supports(animation-timeline:view()){
@@ -46,7 +46,7 @@
         @keyframes drift{to{transform:translateY(7%)}}
       }
     }
-    
+
     .frame{background:radial-gradient(ellipse at 32% 35%,#673d73,#23162f 47%,#100d1e 75%)}
     .photo,.front{inset:auto;width:max(111vw,155svh);aspect-ratio:2;top:25%;left:52%;transform:translateX(-50%);background:url("${new URL('knight.jpg',base)}") center/100% 100% no-repeat}
     .photo{mask-image:linear-gradient(transparent,#000 34%)}
@@ -55,7 +55,7 @@
     .photo{mask-image:linear-gradient(transparent,#000 34%)}
     .front{clip-path:polygon(45.4% 1%,48% 5%,52% 3%,55% 2%,61% 8%,63% 13%,66% 21%,68% 30%,67% 45%,65% 56%,61% 63%,61% 71%,65% 80%,66% 100%,37% 100%,38% 80%,41% 70%,41% 59%,49% 37%,46% 35%,42% 39%,41% 44%,37% 43%,36% 36%,42% 18%,42% 13%,44% 10%,43.7% 3%,45.4% 7%)}
     @media(max-width:750px){.title{font-size:min(36vw,21svh);top:15%}.title span{position:absolute;bottom:106%;width:100%;margin:0;text-align:center;font-size:min(6.5vw,4svh)}.photo,.front{width:140svh;top:calc(15% + min(27vw,16svh))}}
-    
+
 
     .mast,.facts{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;z-index:5;font:500 clamp(13px,1.05vw,17px)/1.2 system-ui,sans-serif;letter-spacing:-.018em}
     .mast{top:max(1.6%,env(safe-area-inset-top))}
@@ -71,16 +71,24 @@
     .foot button{border-radius:9px;position:relative;overflow:hidden;padding:17px 23px}
     .foot button:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff7,transparent 75%);transform:translateX(-110%)}
     .foot .shortcut{font-size:15px}
-    :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:5px}
+    .mast a,.actions :is(button,a){min-height:44px;box-sizing:border-box}
+    .actions a{display:inline-flex;align-items:center}
+    .mast:focus-within,.foot:focus-within{animation:none}
+    :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:3px;box-shadow:0 0 0 4px #fff,0 0 0 6px #111;transition:none}
+    .shortcut:focus-visible:after{transition:none}
     section:after{content:"";position:absolute;inset:49% 0 0;background:linear-gradient(transparent,#100d1e 84%);pointer-events:none}
     @media(prefers-reduced-motion:no-preference){
       .mast{animation:rise .65s ease-out backwards}
       .facts span{animation:rise .7s .38s cubic-bezier(.2,.75,.2,1) backwards}
       .facts span:nth-child(2){animation-delay:.48s}
       .facts span:nth-child(3){animation-delay:.58s}
-      .foot button:hover:before,.foot button:focus-visible:before{transform:translateX(110%);transition:transform .62s}
+      @media(hover:hover) and (pointer:fine){
+        .shortcut:hover:after{transform:scaleX(1)}
+        button:hover span{transform:translateY(3px)}
+        .foot button:hover:before{transform:translateX(110%);transition:transform .38s}
       .mast a svg{transition:transform .2s}
       .mast a:hover svg{transform:translate(2px,-2px)}
+      }
     }
     @media(max-width:820px){
       .mast{top:max(6px,env(safe-area-inset-top));font-size:13px}
@@ -97,8 +105,8 @@
     @media(max-height:570px){.facts{display:none}.foot{bottom:5%}.mast{top:0}.foot p{font-size:18px}}
     @media(max-width:360px){.foot button{padding:13px 10px;font-size:13px}.actions{gap:10px}}
 @media(min-width:751px){.title{top:3%}.title span{font-size:clamp(21px,3vw,54px);margin-left:5%}}@media(prefers-reduced-motion:no-preference){
-    .actions button{transition:translate 140ms ease-out,scale 160ms ease-out,background-color 160ms}
-    .actions button:active{scale:.97;transition-duration:100ms}
+    .actions button{transition:translate 140ms ease-out,scale 150ms ease-out,background-color 160ms}
+    .actions button:active{scale:.97;transition-duration:150ms}
    }
     @media(min-width:900px) and (min-aspect-ratio:6/5){
       .title{top:15%;left:4%;text-align:left;font-size:min(23vw,34svh)}
@@ -118,19 +126,19 @@
 </style><section aria-label="Chess Weakness Finder"><div class="frame"><div class="photo"></div><div class="title" role="heading" aria-level="1">Chess<span>Weakness Finder</span></div><div class="front"></div></div>
    <div class="mast"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21h16M6 18c0-5 6-5 6-10l-6 5-3-3 6-7 5 1 3-2v4q5 5 1 12H6Z"/></svg>Chess training</span><a href="https://github.com/AnishChinnam/chess-weakness-finder" target="_blank" rel="noopener">Source code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="beam"></div><div class="foot"><p>Replay your turning points. Train the moves you missed.</p><div class="actions"><button type="button">Analyze games <span aria-hidden="true">↓</span></button><a class="shortcut" href="./review.html">Game review ↗</a></div></div><div class="facts"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21h14M7 18l2-7-4-2V3h3v3h3V3h2v3h3V3h3v6l-4 2 2 7H7Z"/></svg>Stockfish analysis</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16m6-16v16M3 9h18M3 15h18"/></svg>300 games studied</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM3 10h18M7 3v5m10-5v5M8 15l3 3 5-5"/></svg>7-day drills</span></div></section>`;
    const button=root.querySelector('button');
-   const go=()=>{
+   const go=(e)=>{
     const target=document.querySelector(this.getAttribute('target')||'.wrap');
     if(!target)return;
     target.tabIndex=-1;
     target.focus({preventScroll:true});
-    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});
+    target.scrollIntoView({behavior:e.detail===0||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});
    };
    button.onclick=go;
    import(new URL("entrance.js",base).href).then(({mount})=>{
      if(this.isConnected)this.release=mount(this);
    }).catch(()=>{ /* The static cover and native jump remain usable offline. */ });
 
-   
+
   }
   disconnectedCallback(){this.release?.()}
  });
