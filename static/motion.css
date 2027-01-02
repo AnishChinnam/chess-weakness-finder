@@ -95,3 +95,26 @@ body.book.index #home :is(.how-section,.faq-section,.lesson) :is(h2,#fork-title)
   .book.index #home .faq-section h2 { grid-row: 1 / span 4; margin: 0; }
   .book.index #home .faq-section details { grid-column: 2; }
 }
+
+
+/* Stepped tournament programme border with inset gold corners. */
+body.book.index #home .review-promo {
+  position: relative;
+  padding: clamp(28px,4vw,54px);
+  background: linear-gradient(115deg, #141125, #302447);
+  color: #fff3df;
+  border: 1px solid #927753;
+  outline: 1px solid #d6b979;
+  outline-offset: -8px;
+}
+body.book.index #home .review-promo :is(h2,p) { color: inherit; }
+body.book.index #home .review-promo p { max-width: 58ch; line-height: 1.6; }
+body.book.index #home .review-promo a { background: #f5d9a4; color: #20172c; min-height: 44px; }
+body.book.index #home .review-promo a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+body.book.index #home .review-promo::before,
+body.book.index #home .review-promo::after {
+  content: ""; position: absolute; width: 26px; height: 26px;
+  border: double #e3c389; border-width: 4px 0 0 4px; pointer-events: none;
+}
+body.book.index #home .review-promo::before { top: 13px; left: 13px; }
+body.book.index #home .review-promo::after { bottom: 13px; right: 13px; transform: rotate(180deg); }
