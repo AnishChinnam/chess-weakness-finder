@@ -8,13 +8,16 @@ import chess.pgn
 import chess.engine
 import chess.svg
 import io
+from urllib.parse import quote
 from collections import Counter
 
 app = FastAPI()
 templates = Jinja2Templates(directory="templates")
 
 # Both APIs require a descriptive User-Agent, otherwise they can reject requests.
-USER_AGENT = "chess-weakness-finder (github.com/your-username)"
+USER_AGENT = "chess-weakness-finder (github.com/AnishChinnam/chess-weakness-finder)"
+# Seconds to wait for Lichess / Chess.com before giving up on a request.
+HTTP_TIMEOUT = 20
 
 SITE_NAMES = {"lichess": "Lichess", "chesscom": "Chess.com"}
 
@@ -30,7 +33,8 @@ TIME_CONTROL_LABELS = {"blitz": "blitz", "rapid": "rapid", "both": "blitz & rapi
 
 def fetch_lichess_pgn(username: str, num_games: int, time_control: str = "both"):
     """Return (pgn_text, error) for a Lichess user's recent games."""
-    url = f"https://lichess.org/api/games/user/{username}"
+    # quote() keeps a crafted username from changing the API path.
+    url = f"https://lichess.org/api/games/user/{quote(username, safe='')}"
     headers = {
         "Accept": "application/x-chess-pgn",
         "User-Agent": USER_AGENT,
@@ -42,7 +46,7 @@ def fetch_lichess_pgn(username: str, num_games: int, time_control: str = "both")
     perf_type = ",".join(TIME_CONTROLS.get(time_control, TIME_CONTROLS["both"]))
     params = {"max": num_games, "perfType": perf_type, "opening": "true"}
 
-    response = requests.get(url, headers=headers, params=params)
+    response = requests.get(url, headers=headers, params=params, timeout=HTTP_TIMEOUT)
 
     if response.status_code == 429:
         return None, "Lichess rate limit hit. Please wait a minute and try again."
@@ -60,10 +64,10 @@ def fetch_chesscom_pgn(username: str, num_games: int, time_control: str = "both"
     can read them in sequence.
     """
     headers = {"User-Agent": USER_AGENT}
-    archives_url = f"https://api.chess.com/pub/player/{username}/games/archives"
+    archives_url = f"https://api.chess.com/pub/player/{quote(username, safe='')}/games/archives"
     allowed_classes = TIME_CONTROLS.get(time_control, TIME_CONTROLS["both"])
 
-    resp = requests.get(archives_url, headers=headers)
+    resp = requests.get(archives_url, headers=headers, timeout=HTTP_TIMEOUT)
     if resp.status_code == 404:
         return None, f"Could not find Chess.com user '{username}'. Check the username and try again."
     if resp.status_code == 429:
@@ -78,7 +82,7 @@ def fetch_chesscom_pgn(username: str, num_games: int, time_control: str = "both"
     pgns = []
     # Archives are oldest-first; walk newest month first.
     for month_url in reversed(archives):
-        r = requests.get(month_url, headers=headers)
+        r = requests.get(month_url, headers=headers, timeout=HTTP_TIMEOUT)
         if r.status_code != 200:
             continue
         games = r.json().get("games", [])
@@ -315,7 +319,8 @@ GAME_COUNT_TIME = {5: 0.1, 10: 0.1, 25: 0.08, 50: 0.05, 100: 0.03}
 
 
 @app.post("/analyze", response_class=HTMLResponse)
-async def analyze(
+# Plain def, not async: FastAPI runs it in a worker thread, so Stockfish does not block the event loop.
+def analyze(
     request: Request,
     username: str = Form(...),
     site: str = Form("lichess"),
