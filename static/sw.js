@@ -1,4 +1,4 @@
-const RELEASE = 26;
+const RELEASE = 27;
 const CACHE = 'cwf-shell-v' + RELEASE;
 const ASSETS = [
   './motion.js','./motion.css',
@@ -9,6 +9,7 @@ const ASSETS = [
   './icon-192.png','./icon-512.png','./vendor/chess.js','./vendor/stockfish.js',
   './vendor/stockfish.wasm.js','./vendor/stockfish.wasm'
 ];
+const ENGINE = /\/vendor\/stockfish/;
 const files = new Map(ASSETS.map(path=>{
   const url=new URL(path,self.registration.scope);
   return [url.pathname,url.href];
@@ -17,7 +18,9 @@ const files = new Map(ASSETS.map(path=>{
 self.addEventListener('install', event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
-    await cache.addAll([...files.values()].map(url=>new Request(url,{cache:'reload'})));
+    // The 2 MB engine is cached on first use instead: precaching it during the
+    // first visit competed with the cover for bandwidth and main-thread time.
+    await cache.addAll([...files.values()].filter(url=>!ENGINE.test(url)).map(url=>new Request(url,{cache:'reload'})));
     await self.skipWaiting();
   })());
 });
@@ -49,6 +52,10 @@ self.addEventListener('fetch',event=>{
         return (await cache.match(key))||Response.error();
       }
     }
-    return (await cache.match(key))||fetch(request,{cache:'no-cache'});
+    const cached=await cache.match(key);
+    if(cached)return cached;
+    const response=await fetch(request,{cache:'no-cache'});
+    if(response.ok&&ENGINE.test(key))event.waitUntil(cache.put(key,response.clone()));
+    return response;
   })());
 });
